@@ -1,0 +1,420 @@
+alias,food_key,language
+onion,onion,en
+pyaz,onion,hi
+pyaaz,onion,hi
+kanda,onion,hi
+hara pyaz,onion,hi
+onions,onion,en
+spring onion,onion,en
+scallion,onion,en
+shallot,onion,en
+shallots,onion,en
+onion powder,onion,en
+garlic,garlic,en
+lehsun,garlic,hi
+lahsun,garlic,hi
+lasun,garlic,hi
+garlic powder,garlic,en
+garlic paste,garlic,en
+chives,chives,en
+leek,leek,en
+leeks,leek,en
+grapes,grapes,en
+angoor,grapes,hi
+angur,grapes,hi
+grape,grapes,en
+raisins,raisins,en
+kishmish,raisins,hi
+munakka,raisins,hi
+raisin,raisins,en
+sultanas,raisins,en
+currants,raisins,en
+zante currants,raisins,en
+tamarind,tamarind,en
+imli,tamarind,hi
+tamarind paste,tamarind,en
+cream of tartar,cream-of-tartar,en
+chocolate,chocolate,en
+dark chocolate,chocolate,en
+milk chocolate,chocolate,en
+cocoa,chocolate,en
+cocoa powder,chocolate,en
+coffee,coffee,en
+coffee powder,coffee,en
+coffee grounds,coffee,en
+tea,tea,en
+chai,tea,hi
+chai patti,tea,hi
+tea bags,tea,en
+tea leaves,tea,en
+alcohol,alcohol,en
+sharab,alcohol,hi
+daru,alcohol,hi
+beer,alcohol,en
+wine,alcohol,en
+rum,alcohol,en
+whisky,alcohol,en
+xylitol,xylitol,en
+sugar-free sweetener,xylitol,en
+birch sugar,xylitol,en
+sugar-free gum,xylitol,en
+macadamia nuts,macadamia-nuts,en
+macadamia,macadamia-nuts,en
+raw yeast dough,raw-yeast-dough,en
+khamir wala atta,raw-yeast-dough,hi
+bread dough,raw-yeast-dough,en
+pizza dough,raw-yeast-dough,en
+naan dough,raw-yeast-dough,en
+yeast dough,raw-yeast-dough,en
+salt,salt,en
+namak,salt,hi
+sendha namak,salt,hi
+kala namak,salt,hi
+table salt,salt,en
+rock salt,salt,en
+nutmeg,nutmeg,en
+jaiphal,nutmeg,hi
+mint,mint,en
+pudina,mint,hi
+mint leaves,mint,en
+mint chutney,mint,en
+caraway,caraway,en
+shahi jeera,caraway,hi
+caraway seeds,caraway,en
+bay laurel leaf,bay-laurel-leaf,en
+bay leaf,bay-laurel-leaf,en
+bay leaves,bay-laurel-leaf,en
+lemongrass,lemongrass,en
+hari chai patti,lemongrass,hi
+lemon grass,lemongrass,en
+oregano,oregano,en
+parsley,parsley,en
+rhubarb,rhubarb,en
+wild mushrooms,wild-mushrooms,en
+jungli mushroom,wild-mushrooms,hi
+avocado,avocado,en
+makhanphal,avocado,hi
+guacamole,avocado,en
+black walnuts,black-walnuts,en
+green chilli,green-chilli,en
+hari mirch,green-chilli,hi
+lal mirch,green-chilli,hi
+mirchi,green-chilli,hi
+lal mirch powder,green-chilli,hi
+chili,green-chilli,en
+chilli,green-chilli,en
+red chilli,green-chilli,en
+chilli powder,green-chilli,en
+cayenne,green-chilli,en
+jalapeno,green-chilli,en
+hot pepper,green-chilli,en
+cooked bones,cooked-bones,en
+haddi,cooked-bones,hi
+bones,cooked-bones,en
+chicken bones,cooked-bones,en
+mutton bones,cooked-bones,en
+turkey bones,cooked-bones,en
+fish bones,cooked-bones,en
+corn cob,corn-cob,en
+bhutta,corn-cob,hi
+corn on the cob,corn-cob,en
+chicken,chicken,en
+murgh,chicken,hi
+murgi,chicken,hi
+boiled chicken,chicken,en
+chicken breast,chicken,en
+turkey,turkey,en
+beef,beef,en
+pork,pork,en
+lamb,lamb,en
+goat meat,goat-meat,en
+bakra,goat-meat,hi
+gosht,goat-meat,hi
+goat,goat-meat,en
+mutton,goat-meat,en
+liver,liver,en
+kaleji,liver,hi
+ham,ham,en
+salmon,salmon,en
+tuna,tuna,en
+white fish,white-fish,en
+machli,white-fish,hi
+machhli,white-fish,hi
+fish,white-fish,en
+cod,white-fish,en
+sole,white-fish,en
+sardines,sardines,en
+mathi,sardines,ml
+tarli,sardines,mr
+shrimp,shrimp,en
+jhinga,shrimp,hi
+prawn,shrimp,en
+prawns,shrimp,en
+egg,egg,en
+anda,egg,hi
+ande,egg,hi
+eggs,egg,en
+boiled egg,egg,en
+scrambled egg,egg,en
+milk,milk,en
+doodh,milk,hi
+dudh,milk,hi
+yogurt,yogurt,en
+dahi,yogurt,hi
+curd,yogurt,en
+yoghurt,yogurt,en
+hard cheese,hard-cheese,en
+cheese,hard-cheese,en
+cheddar,hard-cheese,en
+cottage cheese,cottage-cheese,en
+paneer,paneer,en
+indian cottage cheese,paneer,en
+butter,butter,en
+makhan,butter,hi
+ghee,ghee,en
+clarified butter,ghee,en
+white rice,white-rice,en
+chawal,white-rice,hi
+rice,white-rice,en
+boiled rice,white-rice,en
+bread,bread,en
+white bread,bread,en
+toast,bread,en
+sandwich bread,bread,en
+roti,roti,en
+chapati,roti,hi
+chapatti,roti,hi
+phulka,roti,hi
+pasta,pasta,en
+oatmeal,oatmeal,en
+oats,oatmeal,en
+quinoa,quinoa,en
+popcorn,popcorn,en
+lentils,lentils,en
+dal,lentils,hi
+daal,lentils,hi
+masoor dal,lentils,hi
+toor dal,lentils,hi
+arhar dal,lentils,hi
+moong dal,lentils,hi
+urad dal,lentils,hi
+chana dal,lentils,hi
+lentil,lentils,en
+chickpeas,chickpeas,en
+chana,chickpeas,hi
+kabuli chana,chickpeas,hi
+garbanzo beans,chickpeas,en
+hummus,hummus,en
+kidney beans,kidney-beans,en
+rajma,kidney-beans,hi
+black beans,black-beans,en
+soybeans,soybeans,en
+soybean,soybeans,en
+edamame,soybeans,en
+tofu,tofu,en
+soya paneer,tofu,en
+potato,potato,en
+aloo,potato,hi
+alu,potato,hi
+potatoes,potato,en
+boiled potato,potato,en
+sweet potato,sweet-potato,en
+shakarkandi,sweet-potato,hi
+sweet potatoes,sweet-potato,en
+tomato,tomato,en
+tamatar,tomato,hi
+tomatoes,tomato,en
+carrot,carrot,en
+gajar,carrot,hi
+carrots,carrot,en
+peas,peas,en
+matar,peas,hi
+green peas,peas,en
+green beans,green-beans,en
+farasbi,green-beans,hi
+french beans,green-beans,en
+pumpkin,pumpkin,en
+kaddu,pumpkin,hi
+butternut squash,butternut-squash,en
+cucumber,cucumber,en
+kheera,cucumber,hi
+kakdi,cucumber,hi
+cucumbers,cucumber,en
+broccoli,broccoli,en
+cauliflower,cauliflower,en
+gobi,cauliflower,hi
+phool gobi,cauliflower,hi
+cabbage,cabbage,en
+patta gobi,cabbage,hi
+band gobi,cabbage,hi
+spinach,spinach,en
+palak,spinach,hi
+lettuce,lettuce,en
+salad patta,lettuce,hi
+celery,celery,en
+corn kernels,corn-kernels,en
+makka,corn-kernels,hi
+makai,corn-kernels,hi
+corn,corn-kernels,en
+sweetcorn,corn-kernels,en
+sweet corn,corn-kernels,en
+zucchini,zucchini,en
+asparagus,asparagus,en
+brussels sprouts,brussels-sprouts,en
+bell pepper,bell-pepper,en
+shimla mirch,bell-pepper,hi
+capsicum,bell-pepper,en
+eggplant,eggplant,en
+baingan,eggplant,hi
+brinjal,eggplant,hi
+aubergine,eggplant,en
+beetroot,beetroot,en
+chukandar,beetroot,hi
+beet,beetroot,en
+beets,beetroot,en
+radish,radish,en
+mooli,radish,hi
+button mushrooms,button-mushrooms,en
+white mushrooms,button-mushrooms,en
+store-bought mushrooms,button-mushrooms,en
+okra,okra,en
+bhindi,okra,hi
+ladyfinger,okra,en
+lady finger,okra,en
+bottle gourd,bottle-gourd,en
+lauki,bottle-gourd,hi
+doodhi,bottle-gourd,hi
+ghiya,bottle-gourd,hi
+bitter gourd,bitter-gourd,en
+karela,bitter-gourd,hi
+apple,apple,en
+seb,apple,hi
+apples,apple,en
+banana,banana,en
+kela,banana,hi
+bananas,banana,en
+mango,mango,en
+aam,mango,hi
+mangoes,mango,en
+orange,orange,en
+santra,orange,hi
+narangi,orange,hi
+oranges,orange,en
+lemon,lemon,en
+nimbu,lemon,hi
+lime,lemon,en
+lemons,lemon,en
+limes,lemon,en
+lemon juice,lemon,en
+papaya,papaya,en
+papita,papaya,hi
+pomegranate,pomegranate,en
+anar,pomegranate,hi
+pineapple,pineapple,en
+ananas,pineapple,hi
+watermelon,watermelon,en
+tarbooz,watermelon,hi
+muskmelon,muskmelon,en
+kharbuja,muskmelon,hi
+cantaloupe,muskmelon,en
+strawberries,strawberries,en
+strawberry,strawberries,en
+blueberries,blueberries,en
+blueberry,blueberries,en
+raspberries,raspberries,en
+raspberry,raspberries,en
+pear,pear,en
+nashpati,pear,hi
+pears,pear,en
+peach,peach,en
+aadu,peach,hi
+peaches,peach,en
+kiwi,kiwi,en
+cherries,cherries,en
+cherry,cherries,en
+guava,guava,en
+amrood,guava,hi
+amrud,guava,hi
+jackfruit,jackfruit,en
+kathal,jackfruit,hi
+coconut flesh,coconut-flesh,en
+nariyal,coconut-flesh,hi
+coconut,coconut-flesh,en
+fresh coconut,coconut-flesh,en
+coconut milk,coconut-milk,en
+nariyal doodh,coconut-milk,hi
+coconut oil,coconut-oil,en
+nariyal tel,coconut-oil,hi
+peanuts,peanuts,en
+moongphali,peanuts,hi
+mungfali,peanuts,hi
+peanut,peanuts,en
+groundnut,peanuts,en
+peanut butter,peanut-butter,en
+cashews,cashews,en
+kaju,cashews,hi
+cashew,cashews,en
+almonds,almonds,en
+badam,almonds,hi
+almond,almonds,en
+pistachios,pistachios,en
+pista,pistachios,hi
+pistachio,pistachios,en
+walnuts,walnuts,en
+akhrot,walnuts,hi
+walnut,walnuts,en
+english walnuts,walnuts,en
+turmeric,turmeric,en
+haldi,turmeric,hi
+ginger,ginger,en
+adrak,ginger,hi
+sonth,ginger,hi
+ginger paste,ginger,en
+cinnamon,cinnamon,en
+dalchini,cinnamon,hi
+coriander leaves,coriander-leaves,en
+dhania,coriander-leaves,hi
+dhania patta,coriander-leaves,hi
+hara dhania,coriander-leaves,hi
+kothmir,coriander-leaves,hi
+cilantro,coriander-leaves,en
+coriander,coriander-leaves,en
+basil,basil,en
+sweet basil,basil,en
+thai basil,basil,en
+cumin,cumin,en
+jeera,cumin,hi
+cumin seeds,cumin,en
+curry leaves,curry-leaves,en
+kadi patta,curry-leaves,hi
+kadhi patta,curry-leaves,hi
+asafoetida,asafoetida,en
+hing,asafoetida,hi
+fenugreek,fenugreek,en
+methi,fenugreek,hi
+mustard seeds,mustard-seeds,en
+rai,mustard-seeds,hi
+sarson,mustard-seeds,hi
+black pepper,black-pepper,en
+kali mirch,black-pepper,hi
+cardamom,cardamom,en
+elaichi,cardamom,hi
+cloves,cloves,en
+laung,cloves,hi
+clove,cloves,en
+fennel seeds,fennel-seeds,en
+saunf,fennel-seeds,hi
+indian bay leaf,indian-bay-leaf,en
+tej patta,indian-bay-leaf,hi
+tejpatta,indian-bay-leaf,hi
+garam masala,garam-masala,en
+honey,honey,en
+shahad,honey,hi
+shehad,honey,hi
+sugar,sugar,en
+chini,sugar,hi
+brown sugar,sugar,en
+cane sugar,sugar,en
+jaggery,jaggery,en
+gur,jaggery,hi
+gud,jaggery,hi

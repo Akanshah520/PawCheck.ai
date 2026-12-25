@@ -1,0 +1,310 @@
+food_key,species,form,verdict,hazard_type,max_amount,toxic_dose,preparation,reason,source_key,human_verified
+onion,dog,any,avoid,poison,,Signs seen at 15-30 g/kg of raw onion; powders are more concentrated,,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe.,merck_allium,false
+onion,cat,any,avoid,poison,,"5 g/kg of raw onion, or under 1 teaspoon cooked",,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe.,merck_allium,false
+garlic,dog,any,avoid,poison,,,,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe. Merck rates garlic 3-5 times more toxic than onion.,merck_allium,false
+garlic,cat,any,avoid,poison,,,,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe. Merck rates garlic 3-5 times more toxic than onion.,merck_allium,false
+chives,dog,any,avoid,poison,,,,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe.,merck_allium,false
+chives,cat,any,avoid,poison,,,,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe.,merck_allium,false
+leek,dog,any,avoid,poison,,,,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe.,merck_allium,false
+leek,cat,any,avoid,poison,,,,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe.,merck_allium,false
+grapes,dog,any,avoid,poison,,More than 1 grape per 4.5 kg body weight may be enough,,Can cause kidney failure in dogs.,merck_grape,false
+grapes,cat,any,avoid,poison,,,,Can cause kidney failure; even a tiny amount is a concern. Merck notes only anecdotal cat reports.,petmd_cat_toxic,false
+raisins,dog,any,avoid,poison,,More than 1 raisin per 4.5 kg body weight may be enough,,Can cause kidney failure in dogs.,merck_grape,false
+raisins,cat,any,avoid,poison,,,,Can cause kidney failure; even a tiny amount is a concern. Merck notes only anecdotal cat reports.,petmd_cat_toxic,false
+tamarind,dog,any,avoid,poison,,,,Has caused kidney failure in dogs; tartaric acid is the suspected cause. No tamarind dose is given.,merck_grape,false
+tamarind,cat,any,avoid,poison,,,,Listed with grapes and raisins as able to cause kidney failure.,petmd_cat_toxic,false
+cream-of-tartar,cat,any,avoid,poison,,,,Listed with grapes and tamarind as able to cause kidney failure.,petmd_cat_toxic,false
+cream-of-tartar,dog,any,avoid,poison,,,,Merck cites a paper on kidney injury after cream of tartar and tamarind.,merck_grape,false
+chocolate,dog,any,avoid,poison,,"Mild signs near 20 mg/kg of theobromine plus caffeine, seizures from 60 mg/kg; cocoa powder holds 28.5 mg/g, milk chocolate 2.3 mg/g",,Theobromine and caffeine affect the heart and nerves. Darker means more dangerous.,merck_chocolate,false
+chocolate,cat,any,avoid,poison,,2 g of chocolate can do serious damage,,Theobromine and caffeine affect the heart and nerves.,cats_protection,false
+coffee,dog,any,avoid,poison,,,,Dogs and cats are more sensitive to caffeine than people. A lick or two is unlikely to poison; grounds or beans are serious.,pph_caffeine,false
+coffee,cat,any,avoid,poison,,,,Dogs and cats are more sensitive to caffeine than people. A lick or two is unlikely to poison; grounds or beans are serious.,pph_caffeine,false
+tea,dog,any,avoid,poison,,,,Contains caffeine. A lick or two is unlikely to poison; tea bags or leaves are serious.,pph_caffeine,false
+tea,cat,any,avoid,poison,,,,Contains caffeine. A lick or two is unlikely to poison; tea bags or leaves are serious.,pph_caffeine,false
+alcohol,dog,any,avoid,poison,,,,Keep all alcohol and foods containing it away from dogs.,petmd_dog_not,false
+alcohol,cat,any,avoid,poison,,,,Even a tiny bit can be extremely toxic to a cat.,cats_protection,false
+xylitol,dog,any,avoid,poison,,Low blood sugar above about 100 mg/kg; severe liver injury above 500 mg/kg,,Causes a sudden blood sugar drop and liver damage.,merck_xylitol,false
+xylitol,cat,any,avoid,poison,,,,SOURCES DISAGREE: Merck says cats are not at risk; PetMD treats it as an emergency. The stricter one is stored.,petmd_cat_pb,false
+macadamia-nuts,dog,any,avoid,poison,,Signs seen at 2.4 g/kg,,"Causes weakness, tremors and overheating.",merck_macadamia,false
+macadamia-nuts,cat,any,avoid,poison,,,,Listed as unsafe for cats. Merck reports illness only in dogs.,petmd_cat_human,false
+raw-yeast-dough,dog,raw,avoid,poison,,,,Swells in the stomach and produces alcohol. Any species can be affected; dogs most often.,merck_dough,false
+raw-yeast-dough,cat,raw,avoid,poison,,,,Swells in the stomach and produces alcohol. Any species can be affected; dogs most often.,merck_dough,false
+salt,dog,any,avoid,poison,,Signs from 2-3 g/kg; about 4 g/kg can kill,,Too much salt is poisonous. Do not add it to pet food.,merck_salt,false
+salt,cat,any,avoid,poison,,,,Excess can be life-threatening for pets. No cat dose found. Do not add it to pet food.,aspca_spice,false
+nutmeg,dog,any,avoid,poison,,"1 teaspoon ground, or 2-3 whole nutmegs",,Contains myristicin. A tiny amount usually causes only stomach upset.,petmd_nutmeg,false
+nutmeg,cat,any,avoid,poison,,,,Called mildly toxic to cats; causes stomach upset.,petmd_cat_holiday,false
+mint,dog,any,avoid,poison,,,,Listed as toxic. Vomiting and diarrhoea after large amounts.,aspca_mint,false
+mint,cat,any,avoid,poison,,,,Listed as toxic. Vomiting and diarrhoea after large amounts.,aspca_mint,false
+caraway,dog,any,avoid,poison,,,,Listed as toxic. Mild vomiting and diarrhoea.,aspca_caraway,false
+caraway,cat,any,avoid,poison,,,,Listed as toxic. Mild vomiting and diarrhoea.,aspca_caraway,false
+bay-laurel-leaf,cat,any,avoid,poison,,,,Laurus nobilis is on the toxic-to-cats list. Indian tej patta is a different plant.,aspca_catplants,false
+bay-laurel-leaf,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+lemongrass,cat,any,avoid,poison,,,,On the toxic-to-cats plant list.,aspca_catplants,false
+lemongrass,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+oregano,cat,any,avoid,poison,,,,On the toxic-to-cats plant list.,aspca_catplants,false
+oregano,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+parsley,cat,any,avoid,poison,,,,On the toxic-to-cats plant list.,aspca_catplants,false
+parsley,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+rhubarb,dog,any,avoid,poison,,,,On VCA's list of foods toxic to pets.,vca_fruitveg,false
+rhubarb,cat,any,avoid,poison,,,,Contains soluble oxalates that cause drooling and stomach upset.,petmd_cat_veg,false
+wild-mushrooms,dog,any,avoid,poison,,,,Every wild mushroom should be avoided.,petmd_dog_veg,false
+wild-mushrooms,cat,any,avoid,poison,,,,"On VCA's list of foods toxic to pets (the page says pets, not cats by name).",vca_fruitveg,false
+avocado,dog,any,avoid,poison,,,,SOURCES DISAGREE: another AKC page and PetMD allow the plain flesh. The stricter one is stored. The pit can also block the gut.,akc_fruitveg,false
+avocado,cat,any,avoid,poison,,,,Can cause health problems in high amounts.,cats_protection,false
+black-walnuts,dog,any,avoid,poison,,,,Should never be fed to dogs.,petmd_dog_nuts,false
+black-walnuts,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+green-chilli,dog,any,avoid,digestive,,,,Capsaicin burns the throat and stomach. Never feed food seasoned with it.,petmd_dog_bell_peppers,false
+green-chilli,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+cooked-bones,dog,any,avoid,choking_or_blockage,,,,"Can cause choking, blockage or a pierced gut.",petmd_dog_not,false
+cooked-bones,cat,any,avoid,choking_or_blockage,,,,Brittle bones can damage or block the gut. Cats Protection warns against raw bones too.,petmd_cat_holiday,false
+corn-cob,dog,any,avoid,choking_or_blockage,,,,"Dogs can gulp the whole cob, which can block the gut.",vca_fruitveg,false
+corn-cob,cat,any,avoid,choking_or_blockage,,,,The cob is a choking hazard.,petmd_cat_veg,false
+chicken,dog,cooked,safe,,,,"Cook fully, no salt, oil or spices; remove bones and skin",Listed as safe in plain form.,petmd_dog_not,false
+chicken,cat,cooked,limited,digestive,A 1-inch (2.5 cm) cube a day,,"Cook fully, no salt, oil or spices; remove bones and skin","Safe as a small treat, not a meal.",petmd_cat_human,false
+chicken,dog,raw,avoid,infection,,,,Raw meat can carry Salmonella and E. coli.,petmd_dog_not,false
+chicken,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+turkey,dog,cooked,safe,,,,"Cook fully, no salt, oil or spices; remove bones and skin",Listed as safe in plain form.,akc_people,false
+turkey,cat,cooked,limited,digestive,A 1-inch (2.5 cm) cube a day,,"Cook fully, no salt, oil or spices; remove bones and skin","Safe as a small treat, not a meal.",petmd_cat_human,false
+turkey,dog,raw,avoid,infection,,,,Raw meat can carry Salmonella and E. coli.,petmd_dog_not,false
+turkey,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+beef,dog,cooked,safe,,,,"Cook fully, no salt, oil or spices; remove bones and skin",Listed as safe in plain form.,petmd_dog_not,false
+beef,cat,cooked,limited,digestive,A 1-inch (2.5 cm) cube a day,,"Cook fully, no salt, oil or spices; remove bones and skin","Safe as a small treat, not a meal.",petmd_cat_human,false
+beef,dog,raw,avoid,infection,,,,Raw meat can carry Salmonella and E. coli.,petmd_dog_not,false
+beef,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+pork,dog,cooked,safe,,,,"Cook fully, no salt, oil or spices; remove bones and skin",Listed as safe in plain form.,akc_people,false
+pork,cat,cooked,limited,digestive,Small amounts,,"Cook fully, no salt, oil or spices; remove bones and skin","Safe as a small treat, not a meal.",aspca_share,false
+pork,dog,raw,avoid,infection,,,,Raw meat can carry Salmonella and E. coli.,petmd_dog_not,false
+pork,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+lamb,cat,cooked,limited,digestive,A small treat,,"Cook fully, no salt, oil or spices; remove bones and skin",Named as a safe treat when plain and fully cooked.,petmd_cat_thanks,false
+lamb,dog,raw,avoid,infection,,,,Raw meat can carry Salmonella and E. coli.,petmd_dog_not,false
+lamb,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+lamb,dog,cooked,unknown,,,,,"PetMD calls lamb a good protein in dog food but gives no serving guidance, so no verdict is stored.",,false
+goat-meat,dog,raw,avoid,infection,,,,Raw meat can carry Salmonella and E. coli.,petmd_dog_not,false
+goat-meat,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+goat-meat,dog,cooked,unknown,,,,,No goat-specific verdict found.,,false
+goat-meat,cat,cooked,unknown,,,,,No goat-specific verdict found.,,false
+liver,dog,raw,avoid,poison,,,,Regular raw liver causes vitamin A poisoning. No safe amount is given.,vca_vitamin_a,false
+liver,dog,cooked,unknown,,,,,No serving guidance found for cooked liver.,,false
+liver,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+ham,dog,cooked,limited,high_salt,"A small piece, occasionally",,Plain,Should not become a regular treat.,akc_people,false
+ham,cat,any,avoid,high_salt,,,,Very salty and often seasoned with ingredients toxic to cats.,petmd_cat_holiday,false
+salmon,dog,raw,avoid,infection,,,,AKC says to feed only fully cooked fish.,akc_people,false
+salmon,dog,cooked,safe,,,,"Cook fully, remove bones, no seasoning",Listed as safe in plain form.,akc_people,false
+salmon,cat,cooked,limited,digestive,A 1-inch (2.5 cm) cube a day,,"Cook fully, remove skin and bones",Safe as a small treat.,petmd_cat_human,false
+salmon,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+tuna,dog,canned,limited,other,"Small amounts, occasionally",,"Packed in water, no salt; light or skipjack only",Larger tuna species should be avoided.,akc_people,false
+tuna,cat,canned,limited,other,1 tablespoon once a week; not for kittens under 1 year,,"Packed in water, no spices, not albacore",Not balanced for cats; albacore is high in mercury.,petmd_cat_tuna,false
+tuna,cat,cooked,limited,other,1 tablespoon once a week; not for kittens under 1 year,,"No butter, oil or spices",Not balanced for cats.,petmd_cat_tuna,false
+tuna,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+white-fish,dog,raw,avoid,infection,,,,AKC says to feed only fully cooked fish.,akc_people,false
+white-fish,dog,cooked,safe,,,,"Cook fully, remove bones, no seasoning",Listed as safe in plain form.,akc_people,false
+white-fish,cat,cooked,limited,digestive,A 1-inch (2.5 cm) cube a day,,"Cook fully, remove skin and bones",Safe as a small treat.,petmd_cat_human,false
+white-fish,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+sardines,dog,canned,limited,other,A small portion,,Packed in water,Can be fed without removing bones.,akc_people,false
+sardines,cat,cooked,limited,digestive,A small treat,,"Cook fully, no salt, oil or spices; remove bones and skin",Safe when plain and fully cooked.,petmd_cat_thanks,false
+sardines,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+shrimp,dog,cooked,limited,digestive,A few pieces,,Cook fully; remove shell and tail; no seasoning,Safe in small amounts.,akc_people,false
+shrimp,cat,cooked,limited,digestive,"Half to one shrimp, once or twice a week",,Cook fully; remove shell and tail; no seasoning,Safe in small amounts.,petmd_cat_shrimp,false
+shrimp,cat,raw,avoid,infection,,,,Raw meat and fish can make a cat sick.,petmd_cat_human,false
+egg,dog,cooked,safe,,,,Hard-boil or scramble with no salt or butter,Listed as safe in plain form.,akc_people,false
+egg,cat,cooked,limited,high_fat,About 1 tablespoon of cooked egg white,,Boil or scramble with no salt; white is better than yolk,Yolk is mostly fat.,petmd_cat_eggs,false
+egg,dog,raw,avoid,infection,,,,Raw egg can carry Salmonella and contains avidin.,petmd_dog_not,false
+egg,cat,raw,avoid,infection,,,,Raw egg can carry harmful bacteria.,cats_protection,false
+milk,dog,any,limited,digestive,"Small amounts, only if tolerated",,Plain,Many dogs do not digest milk well.,akc_people,false
+milk,cat,any,limited,digestive,"1 teaspoon once or twice a week, only if tolerated",,Plain,Most adult cats cannot digest milk sugar; it causes vomiting and diarrhoea.,petmd_cat_milk,false
+yogurt,dog,any,limited,digestive,"Small amounts, only if tolerated",,"Plain, unsweetened, no xylitol",A good snack for dogs that tolerate dairy.,akc_people,false
+yogurt,cat,any,avoid,digestive,,,,Listed as unsafe for cats because of dairy.,petmd_cat_human,false
+hard-cheese,dog,any,limited,high_fat,Small to moderate amounts,,Choose lower-fat types,Dairy and fat can upset the stomach.,akc_people,false
+hard-cheese,cat,any,limited,digestive,A dice-sized cube once or twice a week,,Plain firm cheese such as cheddar,Many cats are lactose intolerant.,petmd_cat_cheese,false
+cottage-cheese,dog,any,safe,,,,Plain,Listed as safe in plain form.,petmd_dog_not,false
+cottage-cheese,cat,any,avoid,digestive,,,,Named as a cheese cats should avoid.,petmd_cat_cheese,false
+paneer,dog,any,unknown,,,,,"No paneer-specific verdict found. It is a fresh dairy cheese, but it is not the same as cottage cheese.",,false
+paneer,cat,any,unknown,,,,,"No paneer-specific verdict found. It is a fresh dairy cheese, but it is not the same as cottage cheese.",,false
+butter,cat,any,avoid,digestive,,,,Skip dairy toppings; most cats are lactose intolerant.,petmd_cat_thanks,false
+butter,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+ghee,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+ghee,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+white-rice,dog,cooked,safe,,,,Boil plain,Listed as safe in plain form.,petmd_dog_not,false
+white-rice,cat,cooked,limited,digestive,Under 1 tablespoon a week,,Boil well; no butter or spices,"Not toxic, but of no real benefit to cats.",petmd_cat_rice,false
+white-rice,cat,raw,avoid,digestive,,,,Call a vet if a cat eats uncooked rice.,petmd_cat_rice,false
+bread,dog,cooked,limited,digestive,Small portions,,"Plain, fully baked, no raisins, garlic or onion",Fine when plain and fully baked.,akc_people,false
+bread,cat,cooked,limited,digestive,Thumbnail-sized piece once or twice a week,,"Plain, fully baked","Not toxic, but empty calories.",petmd_cat_bread,false
+roti,dog,any,unknown,,,,,No roti-specific verdict found. Plain baked bread is stored as limited.,,false
+roti,cat,any,unknown,,,,,No roti-specific verdict found. Plain baked bread is stored as limited.,,false
+pasta,dog,cooked,safe,,,,"Boil plain, no sauce",Listed as safe in plain form.,petmd_dog_not,false
+pasta,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+oatmeal,dog,cooked,safe,,,,Cook plain,Listed as safe in plain form.,petmd_dog_not,false
+oatmeal,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+quinoa,dog,cooked,safe,,,,No salt or seasoning,Listed as safe in plain form.,akc_people,false
+quinoa,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+popcorn,dog,cooked,limited,choking_or_blockage,In moderation; no number given,,"Air-popped, no salt or butter",Source says moderation; it gives no number.,akc_people,false
+popcorn,cat,cooked,limited,choking_or_blockage,Under 5% of daily calories from all snacks,,Air-popped,"The page says pets, not cats by name.",aspca_share,false
+lentils,dog,any,unknown,,,,,"No verdict found in Merck, ASPCA, VCA, PetMD or AKC pages read. Cooked dal usually also has onion, garlic, salt or chilli.",,false
+lentils,cat,any,unknown,,,,,"No verdict found in Merck, ASPCA, VCA, PetMD or AKC pages read. Cooked dal usually also has onion, garlic, salt or chilli.",,false
+chickpeas,dog,cooked,limited,digestive,up to 9 kg: 1 tbsp; 9-13 kg: 2 tbsp; 13-22 kg: 3 tbsp; 22-40 kg: 4 tbsp; over 40 kg: 5 tbsp; 2-3 times a week,,"Cook until soft; no onion, garlic or spices",Safe when plain and soft.,petmd_dog_chickpeas,false
+chickpeas,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+hummus,dog,any,avoid,poison,,,,"Usually contains garlic, onion and spices.",petmd_dog_chickpeas,false
+hummus,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+kidney-beans,dog,raw,avoid,poison,,,,Raw kidney beans are toxic to dogs.,petmd_dog_beans,false
+kidney-beans,dog,cooked,limited,poison,Small amounts,,Soak overnight and cook thoroughly,Source calls cooked ones OK but not 100% safe.,petmd_dog_beans,false
+kidney-beans,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+black-beans,dog,cooked,limited,digestive,1 bean (tiny dogs) to 5 beans (over 40 kg) a day,,"Plain, soaked and fully cooked",Raw or undercooked beans upset the stomach.,petmd_dog_beans,false
+black-beans,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+soybeans,dog,cooked,limited,digestive,1 bean (tiny dogs) to 5 beans (over 40 kg) a day,,Plain; no soy sauce or salt,Safe when plain.,petmd_dog_beans,false
+soybeans,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+tofu,dog,cooked,limited,digestive,"A 1-inch cube per 4.5 kg body weight, occasionally",,"Plain, cooked",Can cause gas; more risk in breeds prone to bloat.,petmd_dog_tofu,false
+tofu,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+potato,dog,cooked,safe,,,,Boil or bake; no salt or butter; remove green parts and sprouts,Listed as safe in plain form.,petmd_dog_potatoes,false
+potato,dog,raw,avoid,poison,,,,Raw potato is hard to digest; green parts and sprouts contain solanine.,petmd_dog_potatoes,false
+potato,dog,fried,avoid,high_fat,,,,Oil and seasoning make fried potato unsuitable.,petmd_dog_potatoes,false
+potato,cat,cooked,limited,poison,About 1 tablespoon,,Peel and cook fully; no butter,"Safe only when peeled, plain and fully cooked.",petmd_cat_thanks,false
+potato,cat,raw,avoid,poison,,,,"Raw potato, especially green parts, contains solanine.",petmd_cat_veg,false
+sweet-potato,dog,cooked,safe,,,,Must be cooked; plain,Listed as safe in plain form.,petmd_dog_veg,false
+sweet-potato,cat,cooked,limited,digestive,Under 1 tablespoon,,"Peel, boil, plain",Safe as a small treat.,petmd_cat_human,false
+tomato,dog,ripe,limited,poison,Small amounts,,Ripe flesh only; remove stem and leaves,SOURCES DISAGREE: AKC suggests skipping tomatoes; PetMD says ripe flesh is fine.,petmd_dog_fruit,false
+tomato,dog,unripe,avoid,poison,,,,Green tomatoes are on VCA's toxic list.,vca_fruitveg,false
+tomato,cat,ripe,limited,poison,Small amounts,,Ripe only; remove stem,Generally safe when ripe.,petmd_cat_fruit,false
+tomato,cat,unripe,avoid,poison,,,,"Unripe fruit, stems and leaves contain solanine.",petmd_cat_veg,false
+carrot,dog,any,safe,,,,"Plain, washed, cut small",Listed as safe in plain form.,petmd_dog_veg,false
+carrot,cat,cooked,safe,,,,"Cook until soft, then mash or cut small",Listed as safe in plain form.,petmd_cat_veg,false
+peas,dog,any,safe,,,,"Plain, washed, cut small",Listed as safe in plain form.,petmd_dog_veg,false
+peas,cat,cooked,limited,digestive,3-4 peas once or twice a week,,"Steam or boil, no salt; mash",Safe as a small treat.,petmd_cat_human,false
+green-beans,dog,any,safe,,,,Plain; canned only if unsalted,Listed as safe in plain form.,akc_fruitveg,false
+green-beans,cat,any,safe,,,,Plain; trim stems and cut small,Listed as safe in plain form.,petmd_cat_veg,false
+pumpkin,dog,cooked,safe,,,,"Plain cooked flesh or 100% puree, never pie filling",Listed as safe in plain form.,akc_fruitveg,false
+pumpkin,cat,cooked,limited,digestive,1 tablespoon a few times a week,,Plain puree,Safe only when cooked.,petmd_cat_human,false
+pumpkin,cat,raw,avoid,digestive,,,,Raw pumpkin is hard for cats to digest.,petmd_cat_human,false
+butternut-squash,dog,cooked,safe,,,,Plain,Listed as safe in plain form.,petmd_dog_veg,false
+butternut-squash,cat,cooked,limited,digestive,Occasionally,,"Remove seeds, cook, cut small",Safe on occasion.,petmd_cat_veg,false
+cucumber,dog,any,safe,,,,"Plain, washed, cut small",Listed as safe in plain form.,akc_fruitveg,false
+cucumber,cat,any,limited,digestive,In moderation,,"Plain, diced",Safe in moderation.,petmd_cat_veg,false
+broccoli,dog,any,limited,choking_or_blockage,"Small amounts, occasionally",,Plain; remove tough stalks,Stalks have blocked the gullet; can cause gas.,akc_fruitveg,false
+broccoli,cat,cooked,limited,digestive,A half-inch cube once or twice a week,,"Plain, steamed",Safe as a small treat.,petmd_cat_human,false
+cauliflower,dog,any,safe,,,,"Plain, washed, cut small",Listed as safe; can cause gas.,petmd_dog_veg,false
+cauliflower,cat,any,limited,digestive,Under 5% of daily calories from all snacks,,"Plain, washed, cut small","The page says pets, not cats by name.",aspca_share,false
+cabbage,dog,any,safe,,,,"Plain, washed, cut small",Listed as safe; can cause gas.,petmd_dog_veg,false
+cabbage,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+spinach,dog,any,limited,other,Small amounts,,Plain,Large amounts add to kidney stone risk.,petmd_dog_veg,false
+spinach,cat,any,limited,other,Small amounts,,Plain,Avoid for cats with oxalate bladder stones.,petmd_cat_veg,false
+lettuce,dog,any,safe,,,,"Plain, washed, cut small",Listed as safe in plain form.,petmd_dog_veg,false
+lettuce,cat,any,limited,digestive,Small portions,,Wash and cut small,Safe in moderation.,petmd_cat_veg,false
+celery,dog,any,safe,,,,Remove strings and cut small,Listed as safe in plain form.,petmd_dog_veg,false
+celery,cat,any,limited,choking_or_blockage,Small amounts,,Cut into tiny pieces,Safe in small amounts.,petmd_cat_veg,false
+corn-kernels,dog,cooked,limited,digestive,Small amounts,,Off the cob; no butter or salt,Safe in small amounts.,akc_people,false
+corn-kernels,cat,cooked,limited,digestive,Small amounts,,Off the cob; plain,Safe in small amounts.,petmd_cat_veg,false
+zucchini,dog,any,safe,,,,"Plain, washed, cut small",Listed as safe in plain form.,petmd_dog_veg,false
+zucchini,cat,cooked,limited,digestive,A small amount,,Cook and cube,Safe in small amounts.,petmd_cat_veg,false
+asparagus,dog,raw,avoid,choking_or_blockage,,,,"AKC says it must be cooked, and sees no benefit in feeding it.",akc_fruitveg,false
+asparagus,cat,cooked,limited,digestive,Small amounts,,Steam or boil; cut off ends,Safe in small amounts.,petmd_cat_veg,false
+brussels-sprouts,dog,any,limited,digestive,A small amount,,"Plain, washed, cut small",Too many cause gas and stomach upset.,petmd_dog_veg,false
+brussels-sprouts,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+bell-pepper,dog,any,limited,digestive,"Per week: 1-2 small pieces under 4.5 kg, up to 3/4 pepper over 40 kg",,Remove seeds and stem,Has no capsaicin. Too much causes gas or diarrhoea.,petmd_dog_bell_peppers,false
+bell-pepper,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+eggplant,dog,cooked,limited,digestive,up to 9 kg: 1 tsp; 9-13 kg: 2 tsp; 13-22 kg: 1 tbsp; 22-40 kg: 2 tbsp; over 40 kg: 3 tbsp,,"Peel, cook, dice; no oil or spices",Contains a little solanine; avoid with kidney problems.,petmd_dog_eggplant,false
+eggplant,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+beetroot,dog,cooked,limited,digestive,"1-2 tsp of puree under 9 kg, up to 5 tbsp over 40 kg; 2-3 times a week",,Peel; plain; never pickled,High in sugar and oxalate; can turn urine pink.,petmd_dog_beets,false
+beetroot,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+radish,dog,any,limited,choking_or_blockage,up to 9 kg: 1/4-inch cube; 9-13 kg: 1/2-inch cube; 13-22 kg: 1-inch cube; 22-40 kg: two 1-inch cubes; over 40 kg: three 1-inch cubes,,Root only; grate or dice; remove leaves,Large pieces can choke; leaves upset the stomach.,petmd_dog_radishes,false
+radish,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+button-mushrooms,dog,any,safe,,,,Store-bought white mushrooms only; wash; plain,Listed as safe in plain form.,petmd_dog_veg,false
+button-mushrooms,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+okra,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+okra,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+bottle-gourd,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+bottle-gourd,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+bitter-gourd,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+bitter-gourd,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+apple,dog,raw,safe,,,,"Remove core, seeds and stem",Safe as a treat.,petmd_dog_fruit,false
+apple,cat,raw,limited,digestive,A few bites,,Remove core and seeds,Safe as a treat.,petmd_cat_fruit,false
+banana,dog,raw,limited,digestive,An occasional treat,,Peel,High in sugar.,akc_fruitveg,false
+banana,cat,raw,limited,digestive,One 1/4-inch slice a week,,Peel,High in sugar.,petmd_cat_human,false
+mango,dog,raw,limited,choking_or_blockage,An occasional treat,,Remove skin and pit,High in sugar; the pit is a hazard.,akc_fruitveg,false
+mango,cat,raw,limited,digestive,A few bites,,Peel and remove pit,Safe as a treat.,petmd_cat_fruit,false
+orange,dog,raw,limited,digestive,"Small portions, occasionally",,Remove peel and seeds,Acidic and sugary.,petmd_dog_fruit,false
+orange,cat,any,avoid,digestive,,,,"Listed as unsafe because of the skin and oils, although the flesh itself is not toxic.",petmd_cat_fruit,false
+lemon,dog,any,avoid,digestive,,,,SOURCES DISAGREE: another PetMD page accepts an occasional taste. The stricter one is stored.,petmd_dog_fruit,false
+lemon,cat,any,avoid,digestive,,,,Skin and oils make cats sick.,petmd_cat_fruit,false
+papaya,dog,raw,limited,digestive,up to 9 kg: 1-2 small pieces; 9-13 kg: 3-4 pieces; 13-22 kg: 5-6 pieces; 22-40 kg: 7-8 pieces; over 40 kg: up to 10 pieces,,Ripe; remove skin and seeds,Too much fibre upsets the stomach.,petmd_dog_papaya,false
+papaya,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+pomegranate,dog,any,avoid,digestive,,,,PetMD says dogs should not eat any part. One or two seeds are unlikely to do much harm; rind can block the gut.,petmd_dog_pomegranate,false
+pomegranate,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+pineapple,dog,raw,limited,digestive,A few chunks,,Remove peel and crown; not canned in syrup,Acidic and sugary.,akc_fruitveg,false
+pineapple,cat,raw,limited,digestive,Small pieces,,"Fresh, cut small",Safe as a treat.,petmd_cat_fruit,false
+watermelon,dog,raw,safe,,,,Remove rind and seeds,Safe as a treat.,akc_fruitveg,false
+watermelon,cat,raw,limited,digestive,A half-inch cube once or twice a week,,Remove rind and seeds,Safe as a treat.,petmd_cat_human,false
+muskmelon,dog,raw,limited,digestive,In moderation,,Remove rind and seeds,High in sugar.,akc_fruitveg,false
+muskmelon,cat,raw,limited,digestive,A few bites,,Remove rind and seeds,Safe as a treat.,petmd_cat_fruit,false
+strawberries,dog,raw,limited,digestive,In moderation,,Wash; remove stem,Contains sugar.,akc_fruitveg,false
+strawberries,cat,raw,limited,digestive,Half a small berry a week,,"Wash, slice, remove greens",Safe as a treat.,petmd_cat_human,false
+blueberries,dog,raw,safe,,,,Wash,Safe as a treat.,petmd_dog_fruit,false
+blueberries,cat,raw,limited,digestive,4-5 berries a week,,Wash,Safe as a treat.,petmd_cat_human,false
+raspberries,dog,raw,limited,poison,At most 8 ounces (225 g),,Wash,"Contain a little natural xylitol. The limit is AKC's, with no adjustment for small dogs.",akc_fruitveg,false
+raspberries,cat,raw,limited,digestive,A small serving,,Wash,May loosen the stool.,petmd_cat_fruit,false
+pear,dog,raw,safe,,,,Remove core and seeds; not canned,Safe as a treat.,petmd_dog_fruit,false
+pear,cat,raw,limited,digestive,A few bites,,Remove core and seeds,Safe as a treat.,petmd_cat_fruit,false
+peach,dog,raw,limited,choking_or_blockage,Small amounts,,Remove pit; not canned,High in sugar; the pit is a hazard.,akc_fruitveg,false
+peach,cat,raw,limited,digestive,In moderation,,Remove pit,Safe as a treat.,petmd_cat_fruit,false
+kiwi,dog,raw,safe,,,,Peel and slice,Safe as a treat.,petmd_dog_fruit,false
+kiwi,cat,raw,limited,digestive,A few bites,,Peel and slice,Safe as a treat.,petmd_cat_fruit,false
+cherries,dog,any,avoid,poison,,,,SOURCES DISAGREE: pits and stems contain cyanide; PetMD allows pitted flesh. The stricter one is stored.,akc_fruitveg,false
+cherries,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+guava,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+guava,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+jackfruit,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+jackfruit,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+coconut-flesh,dog,raw,limited,digestive,A day: 1/8 tsp up to 9 kg; 1/2 tsp for 9-22 kg; 1 tsp over 22 kg,,Remove shell and husk,"Not toxic, but fatty.",petmd_dog_coconut,false
+coconut-flesh,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+coconut-milk,dog,any,avoid,high_fat,,,,High fat can cause pancreatitis.,petmd_dog_coconut,false
+coconut-milk,cat,any,avoid,digestive,,,,Listed as unsafe for cats.,petmd_cat_human,false
+coconut-oil,dog,any,limited,high_fat,Very small amounts,,Plain,Too much causes diarrhoea; avoid with pancreas problems.,petmd_dog_coconut,false
+coconut-oil,cat,any,limited,high_fat,Start at 1/8 teaspoon a day; ask a vet first,,Plain,Very high in calories; little research in cats.,petmd_cat_coconut_oil,false
+peanuts,dog,any,limited,high_fat,In moderation; no number given,,"Shelled, unsalted, uncoated",High in fat.,akc_people,false
+peanuts,cat,any,limited,choking_or_blockage,Best avoided; no amount given,,Never in the shell,Whole nuts can choke; no benefit to cats.,petmd_cat_pb,false
+peanut-butter,dog,any,limited,high_fat,1 teaspoon or less,,CHECK THE LABEL: no xylitol,High in fat. With xylitol it is an emergency.,akc_people,false
+peanut-butter,cat,any,limited,high_fat,Under 1 teaspoon,,CHECK THE LABEL: no xylitol,Empty calories for cats.,petmd_cat_pb,false
+cashews,dog,any,limited,high_fat,A few at a time,,"Plain, unsalted",High in fat.,akc_people,false
+cashews,cat,any,avoid,high_fat,,,,Cats Protection warns against nuts because of oils and fats (cashews not named).,cats_protection,false
+almonds,dog,any,avoid,choking_or_blockage,,,,"Not toxic, but should be avoided; choking risk.",petmd_dog_not,false
+almonds,cat,any,avoid,high_fat,,,,High in oils and fats that make cats unwell.,cats_protection,false
+pistachios,dog,any,limited,choking_or_blockage,No amount given by the source,,"Shelled, unsalted","Not toxic, but a choking risk.",petmd_dog_nuts,false
+pistachios,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+walnuts,dog,any,limited,high_fat,No amount given by the source,,"Fresh, plain English walnuts; never mouldy",Black walnuts are toxic.,petmd_dog_nuts,false
+walnuts,cat,any,avoid,high_fat,,,,Named as unsafe for cats.,petmd_cat_human,false
+turmeric,dog,powdered,limited,other,33-44 mg per kg body weight a day; ask a vet first,,Plain powder,High doses thin the blood and upset the stomach.,petmd_herbs,false
+turmeric,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+ginger,dog,any,limited,other,up to 9 kg: under 1/4 tsp; 9-13 kg: 1/4 tsp; 13-22 kg: 1/2 tsp; 22-40 kg: 3/4 tsp or less; over 40 kg: 3/4 tsp,,Fresh grated or powdered; never pickled,Can thin the blood; avoid with some medicines.,petmd_dog_ginger,false
+ginger,cat,any,avoid,digestive,,,,Can upset a cat's stomach.,petmd_cat_holiday,false
+cinnamon,dog,powdered,limited,poison,Well under 1 teaspoon; ask a vet for the dog's size,,Powder only; never the oil or sticks,Over 1 teaspoon of powder can cause serious toxicity.,petmd_cinnamon,false
+cinnamon,cat,any,avoid,poison,,,,Called mildly toxic to cats; causes stomach upset.,petmd_cat_holiday,false
+coriander-leaves,dog,any,safe,,,,Plain leaves,"Listed as non-toxic to dogs and cats. The page rates the plant, not a serving size.",aspca_cilantro,false
+coriander-leaves,cat,any,safe,,,,Plain leaves,"Listed as non-toxic to dogs and cats. The page rates the plant, not a serving size.",aspca_cilantro,false
+basil,dog,any,safe,,,,Plain leaves,Ocimum basilicum is on the ASPCA non-toxic-to-dogs list. Tulsi (holy basil) is a different species.,aspca_dogplants,false
+basil,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+cumin,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+cumin,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+curry-leaves,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+curry-leaves,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+asafoetida,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+asafoetida,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+fenugreek,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+fenugreek,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+mustard-seeds,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+mustard-seeds,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+black-pepper,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+black-pepper,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+cardamom,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+cardamom,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+cloves,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+cloves,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+fennel-seeds,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+fennel-seeds,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+indian-bay-leaf,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+indian-bay-leaf,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+garam-masala,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+garam-masala,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+honey,dog,any,limited,digestive,Up to 4.5 kg: 1/8 tsp; to 9 kg: 1/4 tsp; to 22 kg: 1/2 tsp; to 40 kg: 2 tsp; over 40 kg: 1 tbsp; twice a week at most,,Not raw honey for puppies under 1 year or dogs with weak immunity,High in sugar; raw honey can hold botulism spores.,petmd_dog_honey,false
+honey,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+sugar,dog,any,avoid,digestive,,,,"A little is not toxic, but the advice is to avoid added sugar.",petmd_dog_sugar,false
+sugar,cat,any,avoid,digestive,,,,"No benefit; linked to obesity, diabetes and dental disease.",petmd_cat_holiday,false
+jaggery,dog,any,unknown,,,,,No verdict found in the sources read.,,false
+jaggery,cat,any,unknown,,,,,No verdict found in the sources read.,,false

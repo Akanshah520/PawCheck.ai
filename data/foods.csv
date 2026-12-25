@@ -1,0 +1,140 @@
+food_key,name,category,diet_type
+onion,Onion,vegetable,veg
+garlic,Garlic,vegetable,veg
+chives,Chives,herb,veg
+leek,Leek,vegetable,veg
+grapes,Grapes,fruit,veg
+raisins,Raisins,fruit,veg
+tamarind,Tamarind,fruit,veg
+cream-of-tartar,Cream of tartar,other,veg
+chocolate,Chocolate,sweet,veg
+coffee,Coffee,drink,veg
+tea,Tea,drink,veg
+alcohol,Alcohol,drink,veg
+xylitol,Xylitol,sweet,veg
+macadamia-nuts,Macadamia nuts,nut,veg
+raw-yeast-dough,Raw yeast dough,grain,veg
+salt,Salt,spice,veg
+nutmeg,Nutmeg,spice,veg
+mint,Mint,herb,veg
+caraway,Caraway,spice,veg
+bay-laurel-leaf,Bay laurel leaf,herb,veg
+lemongrass,Lemongrass,herb,veg
+oregano,Oregano,herb,veg
+parsley,Parsley,herb,veg
+rhubarb,Rhubarb,vegetable,veg
+wild-mushrooms,Wild mushrooms,vegetable,veg
+avocado,Avocado,fruit,veg
+black-walnuts,Black walnuts,nut,veg
+green-chilli,Green chilli,spice,veg
+cooked-bones,Cooked bones,meat,non_veg
+corn-cob,Corn cob,vegetable,veg
+chicken,Chicken,meat,non_veg
+turkey,Turkey,meat,non_veg
+beef,Beef,meat,non_veg
+pork,Pork,meat,non_veg
+lamb,Lamb,meat,non_veg
+goat-meat,Goat meat,meat,non_veg
+liver,Liver,meat,non_veg
+ham,Ham,meat,non_veg
+salmon,Salmon,fish,non_veg
+tuna,Tuna,fish,non_veg
+white-fish,White fish,fish,non_veg
+sardines,Sardines,fish,non_veg
+shrimp,Shrimp,fish,non_veg
+egg,Egg,egg,egg
+milk,Milk,dairy,veg
+yogurt,Yogurt,dairy,veg
+hard-cheese,Hard cheese,dairy,veg
+cottage-cheese,Cottage cheese,dairy,veg
+paneer,Paneer,dairy,veg
+butter,Butter,dairy,veg
+ghee,Ghee,dairy,veg
+white-rice,White rice,grain,veg
+bread,Bread,grain,veg
+roti,Roti,grain,veg
+pasta,Pasta,grain,veg
+oatmeal,Oatmeal,grain,veg
+quinoa,Quinoa,grain,veg
+popcorn,Popcorn,grain,veg
+lentils,Lentils,pulse,veg
+chickpeas,Chickpeas,pulse,veg
+hummus,Hummus,pulse,veg
+kidney-beans,Kidney beans,pulse,veg
+black-beans,Black beans,pulse,veg
+soybeans,Soybeans,pulse,veg
+tofu,Tofu,pulse,veg
+potato,Potato,vegetable,veg
+sweet-potato,Sweet potato,vegetable,veg
+tomato,Tomato,vegetable,veg
+carrot,Carrot,vegetable,veg
+peas,Peas,vegetable,veg
+green-beans,Green beans,vegetable,veg
+pumpkin,Pumpkin,vegetable,veg
+butternut-squash,Butternut squash,vegetable,veg
+cucumber,Cucumber,vegetable,veg
+broccoli,Broccoli,vegetable,veg
+cauliflower,Cauliflower,vegetable,veg
+cabbage,Cabbage,vegetable,veg
+spinach,Spinach,vegetable,veg
+lettuce,Lettuce,vegetable,veg
+celery,Celery,vegetable,veg
+corn-kernels,Corn kernels,vegetable,veg
+zucchini,Zucchini,vegetable,veg
+asparagus,Asparagus,vegetable,veg
+brussels-sprouts,Brussels sprouts,vegetable,veg
+bell-pepper,Bell pepper,vegetable,veg
+eggplant,Eggplant,vegetable,veg
+beetroot,Beetroot,vegetable,veg
+radish,Radish,vegetable,veg
+button-mushrooms,Button mushrooms,vegetable,veg
+okra,Okra,vegetable,veg
+bottle-gourd,Bottle gourd,vegetable,veg
+bitter-gourd,Bitter gourd,vegetable,veg
+apple,Apple,fruit,veg
+banana,Banana,fruit,veg
+mango,Mango,fruit,veg
+orange,Orange,fruit,veg
+lemon,Lemon,fruit,veg
+papaya,Papaya,fruit,veg
+pomegranate,Pomegranate,fruit,veg
+pineapple,Pineapple,fruit,veg
+watermelon,Watermelon,fruit,veg
+muskmelon,Muskmelon,fruit,veg
+strawberries,Strawberries,fruit,veg
+blueberries,Blueberries,fruit,veg
+raspberries,Raspberries,fruit,veg
+pear,Pear,fruit,veg
+peach,Peach,fruit,veg
+kiwi,Kiwi,fruit,veg
+cherries,Cherries,fruit,veg
+guava,Guava,fruit,veg
+jackfruit,Jackfruit,fruit,veg
+coconut-flesh,Coconut flesh,fruit,veg
+coconut-milk,Coconut milk,drink,veg
+coconut-oil,Coconut oil,fat,veg
+peanuts,Peanuts,nut,veg
+peanut-butter,Peanut butter,nut,veg
+cashews,Cashews,nut,veg
+almonds,Almonds,nut,veg
+pistachios,Pistachios,nut,veg
+walnuts,Walnuts,nut,veg
+turmeric,Turmeric,spice,veg
+ginger,Ginger,spice,veg
+cinnamon,Cinnamon,spice,veg
+coriander-leaves,Coriander leaves,herb,veg
+basil,Basil,herb,veg
+cumin,Cumin,spice,veg
+curry-leaves,Curry leaves,spice,veg
+asafoetida,Asafoetida,spice,veg
+fenugreek,Fenugreek,spice,veg
+mustard-seeds,Mustard seeds,spice,veg
+black-pepper,Black pepper,spice,veg
+cardamom,Cardamom,spice,veg
+cloves,Cloves,spice,veg
+fennel-seeds,Fennel seeds,spice,veg
+indian-bay-leaf,Indian bay leaf,spice,veg
+garam-masala,Garam masala,spice,veg
+honey,Honey,sweet,veg
+sugar,Sugar,sweet,veg
+jaggery,Jaggery,sweet,veg

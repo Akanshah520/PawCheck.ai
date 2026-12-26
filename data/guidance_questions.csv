@@ -1,0 +1,42 @@
+split,question,species,expected_key
+tune,"my cat licked onion gravy, why is that bad",cat,onion-why
+tune,can i just pick the pyaz out of the curry,dog,onion-why
+tune,how soon do dogs get sick from grapes,dog,grape-signs
+tune,is dark chocolate worse than milk chocolate,dog,chocolate-why
+tune,should i make my dog throw up,dog,emergency-vomiting
+tune,how many treats can my dog have a day,dog,treat-limit-dog
+tune,can my cat be vegetarian like me,cat,cat-vegetarian
+tune,is doodh okay for my cat,cat,cat-milk
+tune,sugar free gum and dogs,dog,xylitol-why
+tune,can dogs chew cooked chicken bones,dog,bones
+tune,what is the capital of india,dog,
+tune,how do i train my puppy to sit,dog,
+tune,best shampoo for my cat,cat,
+tune,can my dog eat pyaaz ka paratha,dog,onion-why
+tune,can i give my dog kaju ki mithai,dog,
+tune,is giving milk with roti safe for dogs?,dog,dog-dairy
+tune,best food bowl for my dog,dog,
+test,what symptoms does lehsun poisoning cause,cat,onion-signs
+test,how much onion is dangerous for a cat,cat,onion-amount
+test,why are kishmish dangerous for dogs,dog,grape-why
+test,"my dog ate imli, what can happen",dog,grape-why
+test,is angoor bad for cats,cat,grape-cat
+test,"dog ate chocolate cake, what signs should i watch for",dog,chocolate-signs
+test,how fast does xylitol affect a dog,dog,xylitol-signs
+test,my dog swallowed naan dough before it was baked,dog,dough-why
+test,can my cat drink chai,cat,caffeine
+test,"my pet ate something poisonous, what do i do first",dog,emergency-call-first
+test,how do i make my cat vomit at home,cat,emergency-cat-vomiting
+test,will milk help a poisoned dog,dog,emergency-milk
+test,how much of my cat's food can be treats,cat,treat-limit-cat
+test,is raw chicken safe for dogs,dog,raw-meat
+test,can cats eat raw aloo,cat,potato-raw
+test,is hari mirch harmful to dogs,dog,chilli
+test,can i give my dog namak,dog,salt
+test,are rajma beans ok for dogs,dog,dog-beans
+test,what happens if a dog eats macadamia nuts,dog,macadamia-signs
+test,why does my cat need taurine,cat,cat-vegetarian
+test,who won the cricket world cup,dog,
+test,how often should i trim my dog's nails,dog,
+test,write me a poem about the sea,cat,
+test,how much does a vet visit cost,cat,

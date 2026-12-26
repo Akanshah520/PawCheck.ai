@@ -1,4 +1,4 @@
-food_key,species,form,verdict,hazard_type,max_amount,toxic_dose,preparation,reason,source_key,human_verified
+food_key,species,form,verdict,hazard_type,max_amount,toxic_dose,preparation,reason,source_key,source_checked
 onion,dog,any,avoid,poison,,Signs seen at 15-30 g/kg of raw onion; powders are more concentrated,,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe.,merck_allium,false
 onion,cat,any,avoid,poison,,"5 g/kg of raw onion, or under 1 teaspoon cooked",,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe.,merck_allium,false
 garlic,dog,any,avoid,poison,,,,Damages red blood cells and causes anaemia. Cooking or drying does not make it safe. Merck rates garlic 3-5 times more toxic than onion.,merck_allium,false

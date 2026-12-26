@@ -45,7 +45,9 @@ CREATE TABLE food_safety (
     preparation    text,
     reason         text NOT NULL,
     source_key     text REFERENCES sources,
-    human_verified boolean NOT NULL DEFAULT false,
+    -- true once a person has compared this row with its source page.
+    -- It does not mean a vet approved it.
+    source_checked boolean NOT NULL DEFAULT false,
     PRIMARY KEY (food_key, species, form),
 
     -- The guardrails. Postgres refuses any row that breaks one.

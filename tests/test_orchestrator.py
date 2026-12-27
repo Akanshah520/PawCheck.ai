@@ -7,7 +7,7 @@ import psycopg
 import pytest
 from dotenv import load_dotenv
 
-from pawcheck.orchestrator import PawCheck, about_pet
+from pawcheck.orchestrator import PawCheck, about_pet, mentions
 from pawcheck.understand import (
     Facts, asks_amount, clean_no, foods_ruled_out, names_both_pets, plain_yes, says_eaten,
     says_only, species_in, understand_with_keywords,
@@ -237,6 +237,26 @@ def test_a_sourced_amount_is_given(app):
 def test_bread_is_never_asked_about_twice(app):
     state, = chat(app, ("can my dog have bread", facts(species="dog", ingredients=[food("bread")])))
     assert state["verdict"] == "limited"
+
+
+@needs_database
+@pytest.mark.parametrize("message", ["can my dog have roti", "kutte ko phulka", "dog, makhana roasted"])
+def test_everyday_indian_foods_have_an_answer(app, message):
+    state, = chat(app, ("dog", facts(species="dog")), message)[1:]
+    assert state["verdict"] == "limited"
+
+
+@needs_database
+def test_cooked_paneer_is_limited_and_raw_is_not_allowed(app):
+    for form, verdict in (("cooked", "limited"), ("raw", "avoid")):
+        state, = chat(app, ("dog, paneer", facts(
+            species="dog", ingredients=[food("paneer", form)])))
+        assert state["verdict"] == verdict
+
+
+def test_why_must_mention_the_food():
+    note = "Grapes, raisins and tamarind are treated as toxic to cats."
+    assert mentions(note, "Grapes") and not mentions(note, "Salt")
 
 
 @needs_database

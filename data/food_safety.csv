@@ -118,19 +118,14 @@ hard-cheese,dog,any,limited,high_fat,Small to moderate amounts,,Choose lower-fat
 hard-cheese,cat,any,limited,digestive,A dice-sized cube once or twice a week,,Plain firm cheese such as cheddar,Many cats are lactose intolerant.,petmd_cat_cheese,false
 cottage-cheese,dog,any,safe,,,,Plain,Listed as safe in plain form.,petmd_dog_not,false
 cottage-cheese,cat,any,avoid,digestive,,,,Named as a cheese cats should avoid.,petmd_cat_cheese,false
-paneer,dog,any,unknown,,,,,"No paneer-specific verdict found. It is a fresh dairy cheese, but it is not the same as cottage cheese.",,false
-paneer,cat,any,unknown,,,,,"No paneer-specific verdict found. It is a fresh dairy cheese, but it is not the same as cottage cheese.",,false
 butter,cat,any,avoid,digestive,,,,Skip dairy toppings; most cats are lactose intolerant.,petmd_cat_thanks,false
 butter,dog,any,unknown,,,,,No verdict found in the sources read.,,false
-ghee,dog,any,unknown,,,,,No verdict found in the sources read.,,false
 ghee,cat,any,unknown,,,,,No verdict found in the sources read.,,false
 white-rice,dog,cooked,safe,,,,Boil plain,Listed as safe in plain form.,petmd_dog_not,false
 white-rice,cat,cooked,limited,digestive,Under 1 tablespoon a week,,Boil well; no butter or spices,"Not toxic, but of no real benefit to cats.",petmd_cat_rice,false
 white-rice,cat,raw,avoid,digestive,,,,Call a vet if a cat eats uncooked rice.,petmd_cat_rice,false
 bread,dog,cooked,limited,digestive,Small portions,,"Plain, fully baked, no raisins, garlic or onion",Fine when plain and fully baked.,akc_people,false
 bread,cat,cooked,limited,digestive,Thumbnail-sized piece once or twice a week,,"Plain, fully baked","Not toxic, but empty calories.",petmd_cat_bread,false
-roti,dog,any,unknown,,,,,No roti-specific verdict found. Plain baked bread is stored as limited.,,false
-roti,cat,any,unknown,,,,,No roti-specific verdict found. Plain baked bread is stored as limited.,,false
 pasta,dog,cooked,safe,,,,"Boil plain, no sauce",Listed as safe in plain form.,petmd_dog_not,false
 pasta,cat,any,unknown,,,,,No verdict found in the sources read.,,false
 oatmeal,dog,cooked,safe,,,,Cook plain,Listed as safe in plain form.,petmd_dog_not,false
@@ -308,3 +303,16 @@ sugar,dog,any,avoid,digestive,,,,"A little is not toxic, but the advice is to av
 sugar,cat,any,avoid,digestive,,,,"No benefit; linked to obesity, diabetes and dental disease.",petmd_cat_holiday,false
 jaggery,dog,any,unknown,,,,,No verdict found in the sources read.,,false
 jaggery,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+roti,dog,cooked,limited,digestive,About 1/6 of a medium roti for a 5 kg dog; 1/3 for 10 kg; 1/2 for 20 kg,,"Plain, cooked dry; no ghee, butter, onion or garlic; unsalted if possible",Plain roti is safe for most dogs. The trouble comes from what is added.,dwb_dog_roti,false
+roti,cat,cooked,limited,digestive,"A very small plain bit, only occasionally",,Plain and unseasoned,"The page covers plain tortillas, not roti by name.",catster_tortillas,false
+wheat-flour,dog,cooked,limited,digestive,"Very small amounts, not daily",,Fully cooked and plain,"Not toxic, but not a healthy regular food.",dogster_tortillas,false
+wheat-flour,cat,cooked,limited,digestive,No amount given; should not be added to the diet,,Fully cooked and plain,"Cats can usually digest cooked flour, but it has little value for them.",catster_flour,false
+wheat-flour,cat,raw,avoid,digestive,,,,Raw flour and raw dough are dangerous for cats.,catster_flour,false
+ghee,dog,any,limited,high_fat,"1 teaspoon at most, not often; about 1/4 teaspoon for small dogs",,Plain,Very high in fat. Not for overweight dogs or those prone to pancreatitis.,dogster_ghee,false
+paneer,dog,cooked,limited,digestive,Small dogs: 1-2 small cubes once a week or less; medium dogs: 2-3 cubes,,"Plain, unsalted, boiled or crumbled; no oil or spices","Fine for most dogs in small amounts, but not every day.",vetic_dog_paneer,false
+paneer,dog,raw,avoid,digestive,,,,The source says to boil it first and never serve it raw.,vetic_dog_paneer,false
+paneer,cat,any,limited,digestive,"No more than a pea-sized bit, rarely",,"Plain, unsalted, crumbled",Not recommended for cats. Many cannot digest dairy.,vetic_cat_paneer,false
+makhana,dog,cooked,limited,digestive,About 10 puffs for a 5 kg dog; 20 for 10 kg; 35 for 20 kg,,"Dry-roasted, plain; no ghee, salt, masala, onion or garlic","Plain makhana is safe, but high in calories for its weight.",dwb_dog_makhana,false
+makhana,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+pancakes,dog,cooked,limited,digestive,Once a week: a 2-inch (5 cm) square for dogs up to 9 kg,,"Plain; no syrup, butter, chocolate or nutmeg","Little nutritional value, so only an occasional treat.",petmd_dog_pancakes,false
+pancakes,cat,any,unknown,,,,,No verdict found in the sources read.,,false

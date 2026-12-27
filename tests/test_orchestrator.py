@@ -2,15 +2,17 @@
 import os
 from itertools import count
 from pathlib import Path
+from types import SimpleNamespace
 
 import psycopg
 import pytest
 from dotenv import load_dotenv
+from groq import GroqError
 
 from pawcheck.orchestrator import PawCheck, about_pet, mentions
 from pawcheck.understand import (
     Facts, asks_amount, clean_no, foods_ruled_out, names_both_pets, plain_yes, says_eaten,
-    says_only, species_in, understand_with_keywords,
+    says_only, species_in, understand, understand_with_keywords,
 )
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
@@ -459,8 +461,172 @@ def test_keywords_use_a_short_reply_about_form(app):
 
 
 @needs_database
+def test_unsure_about_a_poison_is_said_even_when_the_answer_is_avoid(app):
+    states = chat(
+        app,
+        ("can my dog eat a donut", facts(species="dog", dish="donut",
+         likely_ingredients=["chocolate", "xylitol", "raisins", "sugar"])),
+        ("sugar and dont know about the other ones", facts(ingredients=[food("sugar")])),
+    )
+    assert states[-1]["verdict"] == "avoid"
+    poison_line = next(x for x in states[-1]["reply"].splitlines() if "Poisonous to dogs" in x)
+    assert "chocolate, xylitol, raisins" in poison_line
+    assert "may also contain chocolate, xylitol, raisins, and" in states[-1]["reply"]
+    assert "call a vet" in states[-1]["reply"]
+
+
+@needs_database
+def test_ruled_out_poisons_are_not_mentioned(app):
+    states = chat(
+        app,
+        ("can my dog eat a donut", facts(species="dog", dish="donut",
+         likely_ingredients=["chocolate", "xylitol"])),
+        ("no, just sugar", facts(ingredients=[food("sugar")], absent=["chocolate", "xylitol"])),
+    )
+    assert "Poisonous" not in states[-1]["reply"]
+
+
+@needs_database
+def test_an_unfamiliar_food_gets_a_question(app):
+    states = chat(
+        app,
+        ("can a dog eat chikki", facts(species="dog", ingredients=[food("chikki", "cooked")])),
+        ("peanuts and jaggery", facts(ingredients=[food("peanuts"), food("jaggery")])),
+    )
+    assert states[0]["verdict"] is None
+    assert "What is it made of?" in states[0]["reply"]
+    assert "peanuts" in states[1]["reply"]
+
+
+@needs_database
+def test_an_unfamiliar_food_stays_unknown_if_nobody_knows(app):
+    unsure = ("not sure", facts())
+    states = chat(
+        app, ("can a dog eat chikki", facts(species="dog", ingredients=[food("chikki")])),
+        unsure, unsure,
+    )
+    assert states[-1]["verdict"] == "unknown"
+
+
+@needs_database
+def test_eating_an_unfamiliar_food_is_still_an_emergency(app):
+    states = chat(app, ("my dog ate chikki", facts(
+        species="dog", ingredients=[food("chikki")], already_eaten=True)))
+    assert states[0]["verdict"] == "unknown"
+    assert "call your vet" in states[0]["reply"]
+
+
+@needs_database
+def test_paratha_counts_as_flour_not_as_a_mystery_ingredient(app):
+    states = chat(
+        app,
+        ("can my dog eat paneer paratha", facts(species="dog", dish="paneer paratha",
+         ingredients=[food("paneer", "cooked"), food("paratha", "cooked")],
+         likely_ingredients=["onion"])),
+        ("no", facts(absent=["onion"])),
+    )
+    assert "wheat flour (cooked): LIMITED" in states[-1]["reply"]
+    assert "not in our database" not in states[-1]["reply"]
+
+
+@needs_database
+@pytest.mark.parametrize("pet, foods, calm", [
+    ("dog", ["rice", "salt"], True), ("cat", ["rice", "salt"], False),
+    ("dog", ["salt", "onion"], False),
+])
+def test_only_salt_for_a_dog_gets_calmer_advice(app, pet, foods, calm):
+    state = chat(app, (f"can my {pet} eat {' and '.join(foods)}", facts(
+        species=pet, ingredients=[food(name, "cooked") for name in foods])))[0]
+    assert state["verdict"] == "avoid"
+    assert ("has eaten a lot of this" in state["reply"]) is calm
+    assert ("already eaten this, call a vet now" in state["reply"]) is not calm
+
+
+@needs_database
+def test_salt_with_a_possible_poison_is_not_calmer(app):
+    states = chat(
+        app,
+        ("can my dog eat paneer paratha", facts(species="dog", dish="paneer paratha",
+         ingredients=[food("paneer", "cooked")], likely_ingredients=["onion", "salt"])),
+        ("salt, not sure about the rest", facts(ingredients=[food("salt")])),
+    )
+    assert "Poisonous to dogs: onion" in states[-1]["reply"]
+    assert "call a vet now" in states[-1]["reply"]
+    assert "a lot of this" not in states[-1]["reply"]
+
+
+@needs_database
+def test_a_question_about_one_ingredient_is_not_the_old_dish(app):
+    # The AI forgets to say that this is a new topic.
+    states = chat(
+        app,
+        ("can my dog eat chikki", facts(species="dog", dish="chikki",
+         ingredients=[food("peanuts"), food("jaggery")], likely_ingredients=["cardamom"])),
+        ("is jaggery safe to consume?", facts(ingredients=[food("jaggery")])),
+    )
+    assert "(jaggery, for a dog)" in states[-1]["reply"]
+    assert "peanuts" not in states[-1]["reply"]
+
+
+@needs_database
+@pytest.mark.parametrize("message", ["is it ok with onion", "can I add onion to it"])
+def test_a_question_about_the_same_dish_keeps_it(app, message):
+    states = chat(
+        app,
+        ("can my dog eat khichdi", facts(species="dog", dish="khichdi",
+         ingredients=[food("chocolate")])),
+        (message, facts(ingredients=[food("onion")])),
+    )
+    assert "chocolate" in states[-1]["reply"] and "onion" in states[-1]["reply"]
+
+
+@needs_database
+def test_oil_in_a_dish_is_cooking_oil(app):
+    states = chat(app, ("can my dog eat paratha with oil", facts(
+        species="dog", dish="paratha", ingredients=[food("oil", "cooked"), food("onion")])))
+    assert "cooking oil (cooked): LIMITED" in states[-1]["reply"]
+
+
+@needs_database
+def test_tea_tree_oil_is_not_cooking_oil(app):
+    states = chat(app, ("can my dog have tea tree oil", facts(
+        species="dog", dish="tea tree oil mix", ingredients=[food("tea tree oil")],
+        likely_ingredients=["onion"])), ("no", facts(absent=["onion"])))
+    assert "cooking oil" not in states[-1]["reply"]
+    assert states[-1]["verdict"] in ("unknown", "avoid")
+
+
+class BrokenGroq:
+    """Stands in for Groq. The first `failures` calls break, like the real 400 error did."""
+    failures, called = 0, []
+
+    def __init__(self, **kwargs):
+        self.chat = self.completions = self
+
+    def create(self, model, **kwargs):
+        self.called.append(model)
+        if len(self.called) <= self.failures:
+            raise GroqError("output_parse_failed")
+        form = facts(species="dog", ingredients=[food("onion")]).model_dump_json()
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=form))])
+
+
+@needs_database
+@pytest.mark.parametrize("failures, calls, used_ai", [(0, 1, True), (1, 2, True), (2, 2, False)])
+def test_backup_model_then_keywords(app, monkeypatch, failures, calls, used_ai):
+    monkeypatch.setenv("GROQ_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(BrokenGroq, "failures", failures)
+    monkeypatch.setattr(BrokenGroq, "called", [])
+    monkeypatch.setattr("pawcheck.understand.Groq", BrokenGroq)
+    app.understand = understand
+    state = app.ask("can my dog eat onion", f"broken-{failures}")
+    assert len(BrokenGroq.called) == calls
+    assert state["used_ai"] is used_ai
+    assert state["verdict"] == "avoid"  # the answer is the same whoever read the message
+
+
+@needs_database
 def test_no_key_falls_back_to_keywords(app, monkeypatch):
-    from pawcheck.understand import understand
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     result, used_ai = understand("can my dog eat onion", app.names)
     assert not used_ai

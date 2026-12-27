@@ -48,6 +48,11 @@ class IngredientResult:
     rule: Rule | None = None
     question: str | None = None
 
+    @property
+    def is_poison(self):
+        """True when this food is poisonous, not just a bad idea."""
+        return bool(self.verdict == "avoid" and self.rule and self.rule.hazard_type == "poison")
+
 
 @dataclass(frozen=True)
 class DishResult:
@@ -57,11 +62,7 @@ class DishResult:
 
     @property
     def is_poison(self):
-        """True when an ingredient is poisonous, not just a bad idea."""
-        return any(
-            i.verdict == "avoid" and i.rule and i.rule.hazard_type == "poison"
-            for i in self.ingredients
-        )
+        return any(i.is_poison for i in self.ingredients)
 
 
 def strictest(verdicts):

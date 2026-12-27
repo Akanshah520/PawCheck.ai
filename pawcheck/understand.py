@@ -51,7 +51,8 @@ intent: "food_check" if they ask whether a pet can eat something, or they answer
   "question" for other pet food or poisoning questions. "off_topic" for anything else.
 species: the pet the message is about. "both" for a dog and a cat.
   "other" for any animal that is not a dog or cat. null if not said.
-dish: the name of a prepared dish, such as "biryani" or "kheer". null for single foods.
+dish: the name of any food made from several ingredients, such as "biryani", "kheer" or "laddoo".
+  Sweets, snacks and bakery items count. null for single foods.
 ingredients: foods the person says are in it, or the single foods they ask about.
   form: boiled, steamed, baked, roasted and grilled all count as "cooked". Use null if not said, unless there is only one
   sensible form: fresh fruit is "raw", bread is "cooked". Egg, meat and rice could be either.
@@ -260,7 +261,9 @@ def ask_groq(message, summary, history):
             )
             return Facts.model_validate_json(response.choices[0].message.content or "")
         except (GroqError, ValidationError) as error:
-            log.warning("%s could not answer: %s", model, error)
+            log.warning("%s gave no usable answer (%s), so the backup takes over.",
+                        model, type(error).__name__)
+            log.debug("Details: %s", error)
     return None
 
 

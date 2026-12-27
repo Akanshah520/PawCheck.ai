@@ -287,7 +287,6 @@ mustard-seeds,dog,any,unknown,,,,,No verdict found in the sources read.,,false
 mustard-seeds,cat,any,unknown,,,,,No verdict found in the sources read.,,false
 black-pepper,dog,any,unknown,,,,,No verdict found in the sources read.,,false
 black-pepper,cat,any,unknown,,,,,No verdict found in the sources read.,,false
-cardamom,dog,any,unknown,,,,,No verdict found in the sources read.,,false
 cardamom,cat,any,unknown,,,,,No verdict found in the sources read.,,false
 cloves,dog,any,unknown,,,,,No verdict found in the sources read.,,false
 cloves,cat,any,unknown,,,,,No verdict found in the sources read.,,false
@@ -301,8 +300,6 @@ honey,dog,any,limited,digestive,Up to 4.5 kg: 1/8 tsp; to 9 kg: 1/4 tsp; to 22 k
 honey,cat,any,unknown,,,,,No verdict found in the sources read.,,false
 sugar,dog,any,avoid,digestive,,,,"A little is not toxic, but the advice is to avoid added sugar.",petmd_dog_sugar,false
 sugar,cat,any,avoid,digestive,,,,"No benefit; linked to obesity, diabetes and dental disease.",petmd_cat_holiday,false
-jaggery,dog,any,unknown,,,,,No verdict found in the sources read.,,false
-jaggery,cat,any,unknown,,,,,No verdict found in the sources read.,,false
 roti,dog,cooked,limited,digestive,About 1/6 of a medium roti for a 5 kg dog; 1/3 for 10 kg; 1/2 for 20 kg,,"Plain, cooked dry; no ghee, butter, onion or garlic; unsalted if possible",Plain roti is safe for most dogs. The trouble comes from what is added.,dwb_dog_roti,false
 roti,cat,cooked,limited,digestive,"A very small plain bit, only occasionally",,Plain and unseasoned,"The page covers plain tortillas, not roti by name.",catster_tortillas,false
 wheat-flour,dog,cooked,limited,digestive,"Very small amounts, not daily",,Fully cooked and plain,"Not toxic, but not a healthy regular food.",dogster_tortillas,false
@@ -316,3 +313,10 @@ makhana,dog,cooked,limited,digestive,About 10 puffs for a 5 kg dog; 20 for 10 kg
 makhana,cat,any,unknown,,,,,No verdict found in the sources read.,,false
 pancakes,dog,cooked,limited,digestive,Once a week: a 2-inch (5 cm) square for dogs up to 9 kg,,"Plain; no syrup, butter, chocolate or nutmeg","Little nutritional value, so only an occasional treat.",petmd_dog_pancakes,false
 pancakes,cat,any,unknown,,,,,No verdict found in the sources read.,,false
+jaggery,dog,any,avoid,digestive,,,,"Jaggery is unrefined sugar. No page names it, so this uses the advice on sugar.",petmd_dog_sugar,false
+jaggery,cat,any,avoid,digestive,,,,"Jaggery is unrefined sugar. No page names it, so this uses the advice on sugar.",petmd_cat_holiday,false
+cooking-oil,dog,any,limited,high_fat,Under 1 teaspoon per 14 kg (30 lb) of body weight,,,"Not toxic, but too much fat can cause pancreatitis.",dogster_oil,false
+cooking-oil,cat,any,limited,high_fat,A small amount; no number given,,,"Not toxic, but too much can cause vomiting and diarrhoea.",catster_oil,false
+sesame-seeds,dog,any,limited,digestive,Small amounts on rare occasions; no number given,,Plain,"Not toxic, but can upset the stomach. Some dogs are allergic.",dogster_sesame,false
+sesame-seeds,cat,any,limited,digestive,A small amount; no number given,,Plain,"Not toxic, but hard for cats to digest.",catster_sesame,false
+cardamom,dog,any,limited,digestive,"A tiny pinch, sparingly",,Ground,"Not toxic, but not for pregnant or nursing dogs.",dogster_cardamom,false

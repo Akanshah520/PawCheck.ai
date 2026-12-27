@@ -24,7 +24,8 @@ from pawcheck.understand import (
 MAX_ROUNDS = 2          # follow-up rounds before we settle for "unknown"
 HISTORY_MESSAGES = 4    # recent messages the AI sees, so it understands "yes"
 ADDS_MORE = re.compile(r"\b(actually|added|forgot|it (?:also )?(?:has|had|contains))\b")
-USUAL_FORMS = {"bread": "cooked", "popcorn": "cooked"}  # raw dough is a separate food
+USUAL_FORMS = {food: "cooked" for food in ("bread", "roti", "pancakes", "popcorn")}
+COOKED_IN_DISHES = {"wheat flour"}  # on its own it could be raw, which is worse
 NOT_FOOD = {"water", "ice"}
 ALWAYS_SUSPECT = ("onion", "garlic", "chilli", "salt")  # asked about any dish the AI has no ideas for
 
@@ -168,6 +169,7 @@ def update_step(state: State, runtime: Runtime[Context]):
 
     notes.ingredients = {
         food: form or USUAL_FORMS.get(food)
+        or ("cooked" if notes.dish and food in COOKED_IN_DISHES else None)
         for food, form in notes.ingredients.items() if food not in NOT_FOOD
     }
 
@@ -385,10 +387,18 @@ def answer_for(pet, notes, context):
         food = next(i for i in result.ingredients
                     if i.verdict == "avoid" and i.rule.hazard_type == "poison")
         question = f"why is {food.typed_name} poisonous to {pet}s"
-        for note in context.search(context.conn, question, pet)[:1]:
+        notes_about_it = [n for n in context.search(context.conn, question, pet)
+                          if mentions(n.text, food.rule.food)]
+        for note in notes_about_it[:1]:
             lines.append(f"Why: {about_pet(note.text, pet)} ({note.publisher}, {note.url})")
         lines.append("If your pet has already eaten this, call a vet now.")
     return verdict, "\n".join(lines)
+
+
+def mentions(text, food):
+    """True if the text names the food. A similar note about another food explains nothing."""
+    words = [word.rstrip("s") for word in re.findall(r"[a-z]{3,}", food.lower())]
+    return any(re.search(rf"\b{word}", text.lower()) for word in words)
 
 
 def about_pet(text, species):

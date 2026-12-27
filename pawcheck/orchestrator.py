@@ -15,15 +15,17 @@ from langgraph.runtime import Runtime
 from pydantic import BaseModel
 
 from pawcheck.names import FoodNames
-from pawcheck.safety import check_dish, strictest
+from pawcheck.safety import STRICTNESS, check_dish, strictest
 from pawcheck.understand import (
-    MAX_MESSAGE_LENGTH, clean_no, foods_ruled_out, form_in, plain_yes, says_eaten,
-    says_unwell, species_in, understand,
+    MAX_MESSAGE_LENGTH, asks_amount, clean_no, foods_ruled_out, form_in, names_both_pets,
+    names_pet_food, plain_yes, says_eaten, says_only, says_unwell, species_in, understand,
 )
 
 MAX_ROUNDS = 2          # follow-up rounds before we settle for "unknown"
 HISTORY_MESSAGES = 4    # recent messages the AI sees, so it understands "yes"
 ADDS_MORE = re.compile(r"\b(actually|added|forgot|it (?:also )?(?:has|had|contains))\b")
+USUAL_FORMS = {"bread": "cooked", "popcorn": "cooked"}  # raw dough is a separate food
+NOT_FOOD = {"water", "ice"}
 ALWAYS_SUSPECT = ("onion", "garlic", "chilli", "salt")  # asked about any dish the AI has no ideas for
 
 HEADLINES = {
@@ -42,6 +44,7 @@ class Notes(BaseModel):
     suspects: list[str] = []                 # may be in the dish, not confirmed
     ruled_out: list[str] = []                # the person said these are not in it
     asked: list[str] = []                    # foods in our last question
+    wants_amount: bool = False               # they asked how much or how many
     rounds: int = 0
     answered: bool = False
 
@@ -61,6 +64,7 @@ class State(TypedDict, total=False):
     notes: dict
     facts: dict
     used_ai: bool
+    corrections: list[str]  # what the guards fixed in this message
     reply: str
     verdict: str | None
 
@@ -94,12 +98,18 @@ def update_step(state: State, runtime: Runtime[Context]):
     """Merge the new facts into the notes, double-checking the AI as we go."""
     names, message, facts = runtime.context.names, state["message"], state["facts"]
     notes = Notes(**state.get("notes", {}))
+    old_notes = notes.model_copy(deep=True)
     dish = facts["dish"].lower().strip() if facts["dish"] else None
 
     # A new dish starts a clean form. The pet stays the same until they say otherwise.
     other_dish = not same_dish(notes.dish, dish) and (facts["new_topic"] or not notes.waiting)
+    # After an answer, a dish we haven't heard of is a new question, even if the AI misses it.
     # Guard: "actually it has onion" adds to the same dish, whatever the AI thinks.
-    moved_on = notes.answered and facts["new_topic"] and not ADDS_MORE.search(message.lower())
+    moved_on = (
+        notes.answered
+        and (facts["new_topic"] or (dish and not notes.dish))
+        and not ADDS_MORE.search(message.lower())
+    )
     history = state.get("history", [])
     if other_dish or moved_on:
         notes = Notes(species=notes.species)
@@ -110,6 +120,10 @@ def update_step(state: State, runtime: Runtime[Context]):
     named = species_in(message)
     if len(named) == 1:
         species = named[0]
+    elif names_both_pets(message) or facts["species"] == "both":
+        species = "both"  # checking one pet too many is safer than one too few
+    elif facts["species"] == "other" and not named:
+        species = "other"  # "my cow" must not get the last dog's answer
     elif named or notes.species is None:
         species = facts["species"]
     else:
@@ -118,6 +132,10 @@ def update_step(state: State, runtime: Runtime[Context]):
         # Same food, different pet: keep the food and check it again from scratch.
         notes.species, notes.rounds, notes.answered = species, 0, False
 
+    # Remember "how many" while we ask about the rest.
+    notes.wants_amount = asks_amount(message) or (notes.waiting and notes.wants_amount)
+
+    is_new_dish = bool(dish and not notes.dish)
     notes.dish = notes.dish or dish
 
     # Guard: a food is ruled out only if the person clearly said so. The AI's word isn't enough.
@@ -125,6 +143,9 @@ def update_step(state: State, runtime: Runtime[Context]):
     absent = foods_ruled_out(message, names)
     if clean_no(message):  # a plain "no" covers the foods we just asked about
         absent |= {names.canonical(n) for n in facts["absent"]} & (set(notes.asked) - set(typed))
+
+    if notes.waiting and says_only(message, names):  # "just onion and rice" rules out the rest
+        absent |= set(notes.asked) - set(typed)
 
     for item in facts["ingredients"]:
         food = names.canonical(item["name"])
@@ -145,16 +166,58 @@ def update_step(state: State, runtime: Runtime[Context]):
         for food, form in notes.ingredients.items():
             notes.ingredients[food] = form or form_in(message)
 
+    notes.ingredients = {
+        food: form or USUAL_FORMS.get(food)
+        for food, form in notes.ingredients.items() if food not in NOT_FOOD
+    }
+
     # Once a food is confirmed in this dish, a later "no" can't quietly remove it.
     notes.ruled_out = sorted((set(notes.ruled_out) | absent) - set(notes.ingredients))
-    if notes.dish:
+    if is_new_dish:  # only once per dish, or the AI invents new questions every round
         likely = [names.canonical(n) for n in facts["likely_ingredients"]]
-        if not likely and not notes.suspects and not notes.ruled_out:
-            likely = list(ALWAYS_SUSPECT)
-        notes.suspects = list(dict.fromkeys(notes.suspects + likely))
-    done = set(notes.ingredients) | set(notes.ruled_out)
+        notes.suspects = list(dict.fromkeys(likely or ALWAYS_SUSPECT))
+    done = set(notes.ingredients) | set(notes.ruled_out) | NOT_FOOD
     notes.suspects = [food for food in notes.suspects if food not in done]
-    return {"notes": notes.model_dump(), "history": history}
+    return {
+        "notes": notes.model_dump(), "history": history,
+        "corrections": find_corrections(state, names, absent, old_notes) if state["used_ai"] else [],
+    }
+
+
+def find_corrections(state, names, absent, old_notes):
+    """List what the AI got wrong in this message, so we can count it and find out why."""
+    message, facts = state["message"], state["facts"]
+    ai_foods = {names.canonical(item["name"]) for item in facts["ingredients"]}
+    ai_absent = {names.canonical(name) for name in facts["absent"]}
+    ai_species = facts["species"]
+    named = species_in(message)
+    found = []
+
+    if len(named) == 1 and ai_species != named[0]:
+        found.append(f"pet: message says {named[0]}, AI said {ai_species}")
+    elif not named and old_notes.species and ai_species not in (None, "both", "other", old_notes.species):
+        found.append(f"pet: AI swapped {old_notes.species} for {ai_species}")
+
+    if names_both_pets(message) and ai_species in ("dog", "cat"):
+        found.append(f"pet: message names both, AI said {ai_species}")
+
+    in_dish_name = set(names.find(facts["dish"] or ""))
+    for food in names.find(message):
+        if food not in ai_foods | ai_absent | absent | in_dish_name:
+            found.append(f"food: AI missed {food}")
+    # Only foods we know or asked about matter here. We can't check the rest in the message.
+    checkable = set(names.foods.values()) | set(old_notes.asked)
+    for food in sorted((ai_absent & checkable) - absent - set(old_notes.ruled_out)):
+        found.append(f"no: AI ruled out {food}, but the person didn't")
+    if old_notes.waiting and plain_yes(message):
+        for food in old_notes.asked:
+            if food not in ai_foods:
+                found.append(f"yes: AI left out {food}")
+    if (says_eaten(message) or says_unwell(message)) and not (
+        facts["already_eaten"] or facts["unwell"]
+    ):
+        found.append("emergency: AI missed it")
+    return found
 
 
 def worrying(conn, notes):
@@ -195,11 +258,14 @@ def route(state: State, runtime: Runtime[Context]):
     if facts["already_eaten"] or facts["unwell"] or says_eaten(message) or says_unwell(message):
         return "emergency"
     names_food = bool(facts["ingredients"] or facts["dish"] or runtime.context.names.find(message))
+    if names_pet_food(message) and not runtime.context.names.find(message):
+        return "pet_food"
     if facts["intent"] == "off_topic" and not names_food and not notes.waiting:
         return "off_topic"
     if notes.species == "other":
         return "other_pet"
-    if facts["intent"] == "question" and not names_food and notes.species:
+    about_amount = notes.wants_amount and notes.ingredients
+    if facts["intent"] == "question" and not names_food and notes.species and not about_amount:
         return "explain"
     questions, _ = open_questions(runtime.context.conn, notes)
     return "ask" if questions and notes.rounds < MAX_ROUNDS else "answer"
@@ -228,7 +294,11 @@ def emergency_step(state: State, runtime: Runtime[Context]):
             "Tell them what was eaten, how much and when. Keep any packaging.",
             "Don't make your pet vomit unless the vet tells you to.",
         ]
-    lines += reasons(results[0], only=("avoid",))
+    worst = max(results, key=lambda r: STRICTNESS.index(r.verdict))
+    lines += reasons(worst, only=("avoid",))
+    hidden = worrying(runtime.context.conn, notes)
+    if hidden:
+        lines.append(f"- It may also contain {', '.join(hidden)}. Tell the vet if it did.")
     notes.answered, notes.asked = True, []
     return {"reply": "\n".join(lines), "notes": notes.model_dump(), "verdict": verdict}
 
@@ -243,10 +313,18 @@ def other_pet_step(state: State):
                      "Please ask a vet."}
 
 
+def pet_food_step(state: State):
+    return {"reply": "I check human food, so I have no data on packaged pet food. "
+                     "Your vet can help you choose one."}
+
+
 def explain_step(state: State, runtime: Runtime[Context]):
     notes = Notes(**state["notes"])
     question = " ".join([state["message"], *notes.ingredients])
-    passages = runtime.context.search(runtime.context.conn, question, notes.species)
+    passages = list(dict.fromkeys(
+        p for pet in notes.pets
+        for p in runtime.context.search(runtime.context.conn, question, pet)
+    ))
     if not passages:
         return {"reply": "I don't have a vet note that answers that. Please ask your vet."}
     return {"reply": "\n".join(f"- {p.text}\n  Source: {p.publisher}, {p.url}" for p in passages)}
@@ -267,24 +345,50 @@ def answer_step(state: State, runtime: Runtime[Context]):
         return {"reply": "I need to know if it's a cat or a dog before I can check.",
                 "notes": notes.model_dump(), "verdict": "unknown"}
 
-    conn = runtime.context.conn
-    result = check_dish(conn, notes.species, list(notes.ingredients.items()))
-    unsure = worrying(conn, notes)
+    if not notes.ingredients and not notes.dish:
+        return {"reply": "I couldn't work out which food you mean. Please name one food or dish.",
+                "notes": notes.model_dump(), "verdict": "unknown"}
+
+    answers = [answer_for(pet, notes, runtime.context) for pet in notes.pets]
+    return {
+        "reply": "\n".join([
+            "\n\n".join(text for _, text in answers),
+            "This is based only on the ingredients you told me about.",
+        ]),
+        "notes": notes.model_dump(),
+        "verdict": strictest(verdict for verdict, _ in answers),
+    }
+
+
+def answer_for(pet, notes, context):
+    """Return (verdict, text) for one pet."""
+    result = check_dish(context.conn, pet, list(notes.ingredients.items()))
+    unsure = worrying(context.conn, notes)
     verdict = strictest([result.verdict, "unknown"]) if unsure else result.verdict
 
-    what = notes.dish or ", ".join(notes.ingredients) or "this"
-    lines = [f"{HEADLINES[verdict]}. ({what}, for a {notes.species})", *reasons(result)]
+    what = notes.dish or ", ".join(notes.ingredients)
+    # Guard: "safe" never means "any amount". Without a sourced limit, we can't approve one.
+    no_limit = [i.typed_name for i in result.ingredients if i.rule and not i.rule.max_amount]
+    unsure_amount = notes.wants_amount and verdict in ("safe", "limited") and bool(no_limit)
+    if unsure_amount:
+        verdict, what = "unknown", f"that amount of {what}"
+
+    lines = [f"{HEADLINES[verdict]}. ({what}, for a {pet})", *reasons(result)]
+    if unsure_amount:
+        lines.append(f"- I have no sourced limit for {', '.join(no_limit)}, so I can't tell you "
+                     "how much is fine. Your vet can.")
+        for note in context.search(context.conn, f"how many treats can a {pet} have a day", pet)[:1]:
+            lines.append(f"{note.text} ({note.publisher}, {note.url})")
     if unsure and verdict == "unknown":
         lines.append(f"- It may also contain {', '.join(unsure)}, and I couldn't rule that out.")
     if result.is_poison:
         food = next(i for i in result.ingredients
                     if i.verdict == "avoid" and i.rule.hazard_type == "poison")
-        question = f"why is {food.typed_name} poisonous to {notes.species}s"
-        for note in runtime.context.search(conn, question, notes.species)[:1]:
-            lines.append(f"Why: {about_pet(note.text, notes.species)} ({note.publisher}, {note.url})")
+        question = f"why is {food.typed_name} poisonous to {pet}s"
+        for note in context.search(context.conn, question, pet)[:1]:
+            lines.append(f"Why: {about_pet(note.text, pet)} ({note.publisher}, {note.url})")
         lines.append("If your pet has already eaten this, call a vet now.")
-    lines.append("This is based only on the ingredients you told me about.")
-    return {"reply": "\n".join(lines), "notes": notes.model_dump(), "verdict": verdict}
+    return verdict, "\n".join(lines)
 
 
 def about_pet(text, species):
@@ -324,6 +428,7 @@ def build_graph():
     graph.add_node("update", update_step)
     endings = {
         "emergency": emergency_step, "off_topic": off_topic_step, "other_pet": other_pet_step,
+        "pet_food": pet_food_step,
         "explain": explain_step, "ask": ask_step, "answer": answer_step,
     }
     for name, step in endings.items():

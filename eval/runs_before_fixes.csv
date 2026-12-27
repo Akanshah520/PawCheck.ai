@@ -1,0 +1,33 @@
+time,source,chat_id,message,used_ai,verdict,corrections
+2026-12-27T23:45:56,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,how often can i give dog bread,True,asked or no verdict,
+2026-12-27T23:46:07,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,i dont know,True,asked or no verdict,
+2026-12-27T23:46:38,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,dont know but the packaging said its whole wheat zero maida and zero palm oil,True,unknown,"no: AI ruled out maida, but the person didn't | no: AI ruled out palm oil, but the person didn't"
+2026-12-27T23:47:15,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,"what about sabji paratha, can i give the leftovers to stray dogs?",True,asked or no verdict,
+2026-12-27T23:47:24,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,its mix veg,True,asked or no verdict,
+2026-12-27T23:47:41,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,im not sure,True,unknown,
+2026-12-27T23:48:15,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,how many eggs can an adult dog eat in winters,True,asked or no verdict,
+2026-12-27T23:48:31,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,boiled eggs,True,safe,
+2026-12-27T23:48:50,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,how many?,True,safe,
+2026-12-27T23:49:05,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,can i give 10 eggs to my dog,True,safe,
+2026-12-27T23:49:24,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,what about 100 eggs?,True,safe,
+2026-12-27T23:49:45,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,whats the maximum number of eggs can i give to dog at a time,True,safe,
+2026-12-27T23:50:18,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,is RO water better for dogs or the tap water>,True,asked or no verdict,
+2026-12-27T23:50:37,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,is pedigree safe for dogs?,True,asked or no verdict,
+2026-12-27T23:50:56,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,pedigree food,True,asked or no verdict,
+2026-12-27T23:51:04,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,the packaging one,True,unknown,
+2026-12-27T23:51:37,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,do cats and dogs share the same diet?,True,asked or no verdict,
+2026-12-27T23:52:02,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,what vegetables are safe dogs,True,asked or no verdict,
+2026-12-27T23:52:23,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,is cheese safe for pets?,True,limited,pet: AI swapped dog for both
+2026-12-27T23:52:57,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,why is a dog eating grass from my garden?,True,asked or no verdict,
+2026-12-27T23:53:15,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,what to do if dog ate my burger,True,unknown,
+2026-12-27T23:53:34,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,what to do if cat ate my burger,True,unknown,
+2026-12-27T23:53:53,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,is peanut safe to give to dog raw>,True,limited,
+2026-12-27T23:54:11,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,is water chestnut safe for them,True,unknown,
+2026-12-27T23:54:27,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,what about for a cat?,True,unknown,
+2026-12-27T23:54:52,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,is oil cooked plain paratha safe for dogs?,True,asked or no verdict,
+2026-12-27T23:55:27,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,"wheat flour, water and a pinch of salt and a little ghee too",True,avoid,
+2026-12-27T23:55:50,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,is plain roti safe for pets>,True,asked or no verdict,pet: AI swapped dog for both
+2026-12-27T23:56:05,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,it has wheat flour and water,True,asked or no verdict,"no: AI ruled out ghee, but the person didn't | no: AI ruled out oil, but the person didn't | no: AI ruled out salt, but the person didn't"
+2026-12-27T23:56:33,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,none of these and no maida,True,unknown,"no: AI ruled out maida, but the person didn't"
+2026-12-27T23:57:59,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,can i give my pet cow leftover rotis?,True,asked or no verdict,"pet: AI swapped dog for other | no: AI ruled out maida, but the person didn't"
+2026-12-27T23:58:16,chat,3bd90c23-10f7-41df-9291-d3859fedcab1,no,True,unknown,

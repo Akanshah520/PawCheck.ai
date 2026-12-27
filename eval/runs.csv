@@ -1,0 +1,7 @@
+time,source,chat_id,message,used_ai,verdict,corrections
+2026-12-28T00:04:37,chat,29da136e-711d-469d-bcbc-f633d263160a,how many eggs can my dog eat?,True,asked or no verdict,
+2026-12-28T00:04:44,chat,29da136e-711d-469d-bcbc-f633d263160a,boiled,True,unknown,
+2026-12-28T00:05:12,chat,29da136e-711d-469d-bcbc-f633d263160a,is raw paneer safe for dogs,True,unknown,
+2026-12-28T00:05:38,chat,29da136e-711d-469d-bcbc-f633d263160a,can i give my pet cow leftover roties?,True,asked or no verdict,
+2026-12-28T00:05:51,chat,29da136e-711d-469d-bcbc-f633d263160a,is plain roti safe for pets>,True,asked or no verdict,
+2026-12-28T00:06:16,chat,29da136e-711d-469d-bcbc-f633d263160a,wheat flour and may be a bit of salt,True,avoid,

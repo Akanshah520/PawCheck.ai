@@ -6,6 +6,7 @@ import psycopg
 from dotenv import load_dotenv
 
 from pawcheck.orchestrator import PawCheck
+from pawcheck.runlog import save_run
 
 
 def main():
@@ -18,7 +19,8 @@ def main():
 
     app = PawCheck(lambda: psycopg.connect(url))
     chat_id = str(uuid.uuid4())
-    print('Ask about a food or dish. Type "new" for a new chat or "quit" to stop.\n')
+    print('Ask about a food or dish. Type "new" for a new chat or "quit" to stop.')
+    print("Your messages are saved in eval/runs.csv.\n")
     while True:
         try:
             message = input("You: ").strip()
@@ -32,6 +34,12 @@ def main():
         elif message:
             state = app.ask(message, chat_id)
             print(f"\nPawCheck [{'AI' if state['used_ai'] else 'keywords'}]: {state['reply']}\n")
+            for correction in state["corrections"]:
+                print(f"  [guard] {correction}")
+            try:
+                save_run(message, state, chat_id, source="chat")
+            except PermissionError:
+                print("  Not saved: close eval/runs.csv if it's open in Excel.")
 
 
 if __name__ == "__main__":

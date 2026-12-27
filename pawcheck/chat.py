@@ -1,4 +1,4 @@
-"""Chat with PawCheck.ai in the terminal:  python -m pawcheck.chat"""
+"""Chat with Paw or Nah in the terminal:  python -m pawcheck.chat"""
 import os
 import uuid
 
@@ -33,7 +33,7 @@ def main():
             print("Started a new chat.\n")
         elif message:
             state = app.ask(message, chat_id)
-            print(f"\nPawCheck [{'AI' if state['used_ai'] else 'keywords'}]: {state['reply']}\n")
+            print(f"\nPaw or Nah [{'AI' if state['used_ai'] else 'keywords'}]: {state['reply']}\n")
             for correction in state["corrections"]:
                 print(f"  [guard] {correction}")
             try:

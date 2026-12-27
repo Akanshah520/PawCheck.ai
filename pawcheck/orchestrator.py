@@ -25,7 +25,12 @@ MAX_ROUNDS = 2          # follow-up rounds before we settle for "unknown"
 HISTORY_MESSAGES = 4    # recent messages the AI sees, so it understands "yes"
 ADDS_MORE = re.compile(r"\b(actually|added|forgot|it (?:also )?(?:has|had|contains))\b")
 USUAL_FORMS = {food: "cooked" for food in ("bread", "roti", "pancakes", "popcorn")}
+NEW_QUESTION = re.compile(
+    r"^(?:and |so |ok |but )*(?:is|are|can|could|should|what about|how about|kya)\b")
+SAME_DISH = re.compile(r"\b(?:it|this|that|these|those|with|in|isme|usme)\b")
 COOKED_IN_DISHES = {"wheat flour"}  # on its own it could be raw, which is worse
+# The AI sometimes lists the dish itself as an ingredient. These are all made of wheat flour.
+FLOUR_DISHES = {"paratha", "naan", "samosa", "kachori", "puri", "poori"}
 NOT_FOOD = {"water", "ice"}
 ALWAYS_SUSPECT = ("onion", "garlic", "chilli", "salt")  # asked about any dish the AI has no ideas for
 
@@ -91,8 +96,24 @@ def understand_step(state: State, runtime: Runtime[Context]):
     return {"facts": facts.model_dump(), "used_ai": used_ai, "verdict": None}
 
 
+def ingredient_name(name, dish, names):
+    """The food's usual name, with two shortcuts for things people cook at home."""
+    food = names.canonical(name)
+    if dish and food == "oil":  # only in a dish, because "oil" could also be tea tree oil
+        return "cooking oil"
+    if food in FLOUR_DISHES and food in (dish or "").split():
+        return "wheat flour"
+    return food
+
+
 def same_dish(old, new):
     return not old or not new or old in new or new in old
+
+
+def asks_about_one_food(message, names):
+    """True for "is jaggery safe?", but not for "is it ok with jaggery?"."""
+    text = message.lower().strip()
+    return bool(NEW_QUESTION.search(text) and names.find(text) and not SAME_DISH.search(text))
 
 
 def update_step(state: State, runtime: Runtime[Context]):
@@ -101,19 +122,32 @@ def update_step(state: State, runtime: Runtime[Context]):
     notes = Notes(**state.get("notes", {}))
     old_notes = notes.model_copy(deep=True)
     dish = facts["dish"].lower().strip() if facts["dish"] else None
+    ai_foods = facts["ingredients"]
+    typed = names.find(message)
+
+    # A lone food we don't know, such as chikki, may be a dish. Ask what's in it before giving up.
+    if state["used_ai"] and not dish and not notes.waiting and not typed and len(ai_foods) == 1:
+        name = names.canonical(ai_foods[0]["name"])
+        if name not in names.foods.values() and name not in NOT_FOOD:
+            dish, ai_foods = name, []
 
     # A new dish starts a clean form. The pet stays the same until they say otherwise.
-    other_dish = not same_dish(notes.dish, dish) and (facts["new_topic"] or not notes.waiting)
+    other_dish = not same_dish(notes.dish, dish) and (
+        facts["new_topic"] or not notes.waiting
+        or (not notes.ingredients and species_in(message))  # "my cat wants onion rice"
+    )
     # After an answer, a dish we haven't heard of is a new question, even if the AI misses it.
     # Guard: "actually it has onion" adds to the same dish, whatever the AI thinks.
     moved_on = (
         notes.answered
-        and (facts["new_topic"] or (dish and not notes.dish))
+        and (facts["new_topic"] or (dish and not notes.dish) or asks_about_one_food(message, names))
         and not ADDS_MORE.search(message.lower())
     )
     history = state.get("history", [])
     if other_dish or moved_on:
-        notes = Notes(species=notes.species)
+        # "can I give 100 eggs?" after "boiled" still means boiled eggs.
+        known = {f: notes.ingredients[f] for f in typed if notes.ingredients.get(f)}
+        notes = Notes(species=notes.species, ingredients={} if dish else known)
         history = []  # or the AI may carry the last dish's ingredients into this one
 
     # Guard: if the message names exactly one pet, that beats the AI's guess.
@@ -140,7 +174,6 @@ def update_step(state: State, runtime: Runtime[Context]):
     notes.dish = notes.dish or dish
 
     # Guard: a food is ruled out only if the person clearly said so. The AI's word isn't enough.
-    typed = names.find(message)
     absent = foods_ruled_out(message, names)
     if clean_no(message):  # a plain "no" covers the foods we just asked about
         absent |= {names.canonical(n) for n in facts["absent"]} & (set(notes.asked) - set(typed))
@@ -148,8 +181,8 @@ def update_step(state: State, runtime: Runtime[Context]):
     if notes.waiting and says_only(message, names):  # "just onion and rice" rules out the rest
         absent |= set(notes.asked) - set(typed)
 
-    for item in facts["ingredients"]:
-        food = names.canonical(item["name"])
+    for item in ai_foods:
+        food = ingredient_name(item["name"], notes.dish, names)
         if food not in absent:
             notes.ingredients[food] = item["form"] or notes.ingredients.get(food)
     # Guard: foods typed in the message count even if the AI missed them.
@@ -176,8 +209,9 @@ def update_step(state: State, runtime: Runtime[Context]):
     # Once a food is confirmed in this dish, a later "no" can't quietly remove it.
     notes.ruled_out = sorted((set(notes.ruled_out) | absent) - set(notes.ingredients))
     if is_new_dish:  # only once per dish, or the AI invents new questions every round
-        likely = [names.canonical(n) for n in facts["likely_ingredients"]]
-        notes.suspects = list(dict.fromkeys(likely or ALWAYS_SUSPECT))
+        likely = [ingredient_name(n, dish, names) for n in facts["likely_ingredients"]]
+        unknown_food = dish != (facts["dish"] or "").lower().strip()
+        notes.suspects = list(dict.fromkeys(likely or ([] if unknown_food else ALWAYS_SUSPECT)))
     done = set(notes.ingredients) | set(notes.ruled_out) | NOT_FOOD
     notes.suspects = [food for food in notes.suspects if food not in done]
     return {
@@ -250,7 +284,8 @@ def open_questions(conn, notes):
             questions.append(f"Which of these are in the {notes.dish}: {foods}? "
                              "It's fine to say you're not sure.")
     if notes.dish and not notes.ingredients:
-        questions.append(f"What else is in the {notes.dish}?")
+        questions.append(f"What else is in the {notes.dish}?" if suspects
+                         else f"I don't know {notes.dish} yet. What is it made of?")
     return questions, suspects
 
 
@@ -280,7 +315,7 @@ def emergency_step(state: State, runtime: Runtime[Context]):
         check_dish(runtime.context.conn, pet, list(notes.ingredients.items())) for pet in notes.pets
     ]
     verdict = strictest(r.verdict for r in results)
-    if notes.suspects or notes.species == "other":
+    if notes.suspects or not notes.ingredients or notes.species == "other":
         verdict = strictest([verdict, "unknown"])
     unwell = state["facts"]["unwell"] or says_unwell(state["message"])
 
@@ -381,17 +416,29 @@ def answer_for(pet, notes, context):
                      "how much is fine. Your vet can.")
         for note in context.search(context.conn, f"how many treats can a {pet} have a day", pet)[:1]:
             lines.append(f"{note.text} ({note.publisher}, {note.url})")
-    if unsure and verdict == "unknown":
+    maybe_poison = []
+    if unsure:
         lines.append(f"- It may also contain {', '.join(unsure)}, and I couldn't rule that out.")
+        maybe = check_dish(context.conn, pet, [(food, None) for food in unsure])
+        maybe_poison = [i.typed_name for i in maybe.ingredients if i.is_poison]
+        if maybe_poison:
+            lines.append(f"- Poisonous to {pet}s: {', '.join(maybe_poison)}. "
+                         "Check the label or ask whoever made it.")
+            if not result.is_poison:
+                lines.append("If your pet has already eaten this, call a vet to be sure.")
     if result.is_poison:
-        food = next(i for i in result.ingredients
-                    if i.verdict == "avoid" and i.rule.hazard_type == "poison")
+        food = next(i for i in result.ingredients if i.is_poison)
         question = f"why is {food.typed_name} poisonous to {pet}s"
         notes_about_it = [n for n in context.search(context.conn, question, pet)
                           if mentions(n.text, food.rule.food)]
         for note in notes_about_it[:1]:
             lines.append(f"Why: {about_pet(note.text, pet)} ({note.publisher}, {note.url})")
-        lines.append("If your pet has already eaten this, call a vet now.")
+        only_salt = all(i.rule.food.lower() == "salt" for i in result.ingredients if i.is_poison)
+        if only_salt and pet == "dog" and not maybe_poison:
+            # Merck: dogs show signs from 2-3 g of salt per kg. We have no figure for cats.
+            lines.append("If your dog has eaten a lot of this or seems unwell, call a vet now.")
+        else:
+            lines.append("If your pet has already eaten this, call a vet now.")
     return verdict, "\n".join(lines)
 
 

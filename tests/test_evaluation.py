@@ -1,5 +1,6 @@
 """Tests for the evaluation script. The AI is scripted, so they are free."""
 import importlib.util
+import logging
 import os
 from pathlib import Path
 
@@ -7,6 +8,7 @@ import psycopg
 import pytest
 from dotenv import load_dotenv
 
+from pawcheck.names import FoodNames
 from pawcheck.understand import Facts
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -68,6 +70,33 @@ def test_saved_answers_are_reused(tmp_path):
         assert ai.understand("hi", None)[0] == facts()
     assert len(calls) == 2
     assert next(iter(ai.saved.values()))["model"] == evaluate.MODELS[1]
+
+
+def failing_ai(path, *errors):
+    """Both models fail with the given error names."""
+    def ask(message, summary, history, models):
+        error = errors[evaluate.MODELS.index(models[0])]
+        logging.getLogger("pawcheck.understand").warning("%s failed (%s)", models[0], error)
+
+    return evaluate.SavedAI(path, ask, wait=lambda seconds: None)
+
+
+def test_a_used_up_limit_stops_the_run_and_saves_nothing(tmp_path):
+    path = tmp_path / "answers.json"
+    with pytest.raises(SystemExit):
+        failing_ai(path, "RateLimitError", "RateLimitError").understand("hi", None)
+    assert not path.exists()
+
+
+@pytest.mark.skipif(not URL, reason="DATABASE_URL is not set")
+def test_a_message_no_model_can_read_uses_keywords_like_the_app(tmp_path):
+    path = tmp_path / "answers.json"
+    with psycopg.connect(URL) as conn:
+        names = FoodNames(conn)
+    for errors in (("RateLimitError", "BadRequestError"), ("RateLimitError", "RateLimitError")):
+        # The second run finds the saved result, so it doesn't ask again.
+        found, used_ai = failing_ai(path, *errors).understand("can my dog eat onion", names)
+        assert not used_ai and found.ingredients[0].name == "onion"
 
 
 @pytest.mark.skipif(not URL, reason="DATABASE_URL is not set")

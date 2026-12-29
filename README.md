@@ -2,6 +2,8 @@
 
 Can my cat or dog eat this? Ask about human food, including Indian dishes, in English or Hinglish.
 
+**[Try it here](https://paw-or-nah.streamlit.app)**. It may take a minute to wake up.
+
 ![Paw or Nah answering a question about onion for a dog and a cat](docs/screenshot.png)
 
 **The problem:** the dangerous part of a dish is often hidden. "Biryani" doesn't tell you there's onion in it, and onion is poisonous to cats and dogs.
@@ -33,15 +35,33 @@ your message
 
 **The guards:** the LLM can add a worry but never remove one. If it misses a food, picks the wrong pet, overlooks an emergency or claims an ingredient isn't there, the code corrects it and shows the correction.
 
-## Results so far
+## Results
 
-| Check | Result |
+I ran 100 test chats three ways, with the same rules and food data each time. The expected answers were written before the run.
+
+| Setup | Correct | Dangerous | Too cautious |
+|---|---|---|---|
+| Keyword matching only, no AI | 71 | 4 | 19 |
+| AI with the guards off | 82 | 3 | 6 |
+| **AI with the guards on (the real app)** | **92** | **0** | **6** |
+
+"Dangerous" means the app called a risky food fine, or didn't tell someone to call a vet when their pet had already eaten it. "Too cautious" means it wouldn't approve a food that is fine.
+
+| Where the questions came from | Correct |
+|---|---|
+| Real owners' questions found online, reworded | 25 of 25 |
+| Written by me | 19 of 20 |
+| Written by AI | 48 of 55 |
+
+This was the first full run, before fixing anything it found. Zero in 100 doesn't mean the app can't make a dangerous mistake. The main model hit its free daily limit partway through, so the backup model gave 60 of the 172 AI answers.
+
+The questions are in [eval/cases.csv](eval/cases.csv) and every reply is in [eval/results.csv](eval/results.csv). To repeat it, run `scripts/evaluate_chats.py`. The AI's answers are saved, so a repeat run is free.
+
+| Other checks | Result |
 |---|---|
 | Right passage ranked first, on held-out questions | 19 of 20 |
 | Off-topic questions refused by the search | 4 of 4 |
-| Automated tests | 190 passing |
-
-These are small checks. An evaluation of whole chats, with the guards off and on, comes next.
+| Automated tests | 192 passing |
 
 ## Run it
 

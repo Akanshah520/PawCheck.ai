@@ -10,6 +10,7 @@ eval/ai_answers.json, so a stopped run carries on and a repeat run is free.
 import csv
 import hashlib
 import json
+import logging
 import os
 import sys
 import time
@@ -36,6 +37,7 @@ ANSWERS = ROOT / "eval" / "ai_answers.json"
 RESULTS = ROOT / "eval" / "results.csv"
 SECONDS_BETWEEN_CALLS = 15  # stays under Groq's free limit per minute
 MAX_EXTRA_TURNS = 3         # we say "not sure" if the app still has questions
+KEYWORDS = "keyword matching"
 SETUPS = ("guards off", "guards on", "keywords only")
 
 
@@ -78,23 +80,40 @@ def trusting_route(state, runtime):
 
 # --- The AI, with saved answers ---
 
+class LastErrors(logging.Handler):
+    """Remember why each model last failed. The app logs it as (model, error name)."""
+    def __init__(self):
+        super().__init__()
+        self.by_model = {}
+
+    def emit(self, record):
+        if isinstance(record.args, tuple) and len(record.args) == 2:
+            self.by_model[record.args[0]] = record.args[1]
+
+
 class SavedAI:
     def __init__(self, path=ANSWERS, ask=ask_groq, wait=time.sleep):
         self.path, self.ask, self.wait = path, ask, wait
         self.saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         self.calls = 0
+        self.errors = LastErrors()
+        logging.getLogger("pawcheck.understand").addHandler(self.errors)
 
     def understand(self, message, names, summary="nothing yet", history=(), asked=None):
         text = json.dumps([PROMPT, summary, list(history), message], ensure_ascii=False)
         key = hashlib.sha256(text.encode()).hexdigest()[:16]
         if key not in self.saved:
             model, facts = self.call(message, summary, history)
-            self.saved[key] = {"message": message, "model": model, "facts": facts.model_dump()}
+            self.saved[key] = {"message": message, "model": model, "facts": facts and facts.model_dump()}
             self.path.write_text(json.dumps(self.saved, ensure_ascii=False, indent=1),
                                  encoding="utf-8")
+        if self.saved[key]["model"] == KEYWORDS:
+            return understand_with_keywords(message, names, asked), False
         return Facts(**self.saved[key]["facts"]), True
 
     def call(self, message, summary, history):
+        """Return (model, facts), or (KEYWORDS, None) if no model can read this message."""
+        self.errors.by_model.clear()
         for pause in (0, 60):  # if both models fail, wait a minute and try once more
             self.wait(pause)
             for model in MODELS:
@@ -104,6 +123,10 @@ class SavedAI:
                 facts = self.ask(message, summary, history, models=(model,))
                 if facts:
                     return model, facts
+        if {"BadRequestError", "ValidationError"} & set(self.errors.by_model.values()):
+            # A model is up but can't handle this message. The live app would use keywords.
+            print("No AI could read this one, so keyword matching takes over, as in the app.")
+            return KEYWORDS, None
         raise SystemExit("\nThe AI isn't answering. You may have reached today's free limit. "
                          "Everything so far is saved, so run this again later to carry on.")
 
@@ -216,7 +239,7 @@ def summary(rows, ai):
         lines.append(f"  {kind}: {', '.join(scores)}")
     models = [answer["model"] for answer in ai.saved.values()]
     lines.append("\nSaved AI answers: "
-                 + ", ".join(f"{model} {models.count(model)}" for model in MODELS))
+                 + ", ".join(f"{model} {models.count(model)}" for model in (*MODELS, KEYWORDS)))
     lines.append(f"Every reply is in {RESULTS.relative_to(ROOT)}")
     return lines
 

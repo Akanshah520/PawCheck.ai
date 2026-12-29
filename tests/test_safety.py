@@ -98,3 +98,10 @@ def test_every_firm_answer_has_a_source(conn):
 def test_bad_input_is_refused(conn, species, form):
     with pytest.raises(ValueError):
         check_dish(conn, species, [("carrot", form)])
+
+
+def test_ripe_fruit_is_raw_fruit_unless_ripeness_matters():
+    raw = Rule("Mango", "raw", "limited")
+    assert judge("mango", "ripe", [raw]).verdict == "limited"
+    assert judge("mango", "unripe", [raw]).verdict == "unknown"
+    assert judge("x", "ripe", [raw, Rule("X", "unripe", "avoid")]).verdict == "unknown"

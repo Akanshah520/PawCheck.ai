@@ -17,8 +17,8 @@ from pydantic import BaseModel
 from pawcheck.names import FoodNames
 from pawcheck.safety import STRICTNESS, check_dish, strictest
 from pawcheck.understand import (
-    MAX_MESSAGE_LENGTH, asks_amount, clean_no, foods_ruled_out, form_in, names_both_pets,
-    names_pet_food, plain_yes, says_eaten, says_only, says_unwell, species_in, understand,
+    MAX_MESSAGE_LENGTH, asks_amount, clean_no, foods_ruled_out, form_in, names_a_meal,
+    names_both_pets, names_pet_food, plain_yes, says_eaten, says_only, says_unwell, species_in, understand,
 )
 
 MAX_ROUNDS = 2          # follow-up rounds before we settle for "unknown"
@@ -189,6 +189,15 @@ def update_step(state: State, runtime: Runtime[Context]):
     for food in typed:
         if food not in absent:
             notes.ingredients.setdefault(food, None)
+    # Guard: we assume rice and bread are cooked, but never if the message says raw.
+    if form_in(message) == "raw":
+        for food in typed:
+            if food in {*USUAL_FORMS, "white rice"} and food in notes.ingredients:
+                notes.ingredients[food] = notes.ingredients[food] or "raw"
+    # "choclate cake": the AI fixes the spelling, so its dish name shows the chocolate.
+    for food in names.find(dish or ""):
+        if food not in absent and food not in FLOUR_DISHES:
+            notes.ingredients.setdefault(food, None)
 
     # Guard: a plain "yes" covers every food we asked about. The AI doesn't get to pick.
     if notes.waiting and plain_yes(message):
@@ -200,8 +209,11 @@ def update_step(state: State, runtime: Runtime[Context]):
         for food, form in notes.ingredients.items():
             notes.ingredients[food] = form or form_in(message)
 
+    # We assume rice is cooked, but only when the AI read the message. Keywords can't tell that
+    # a rice dish may hide onion, so they still ask.
+    usual_forms = USUAL_FORMS | ({"white rice": "cooked"} if state["used_ai"] else {})
     notes.ingredients = {
-        food: form or USUAL_FORMS.get(food)
+        food: form or usual_forms.get(food)
         or ("cooked" if notes.dish and food in COOKED_IN_DISHES else None)
         for food, form in notes.ingredients.items() if food not in NOT_FOOD
     }
@@ -297,7 +309,8 @@ def route(state: State, runtime: Runtime[Context]):
     names_food = bool(facts["ingredients"] or facts["dish"] or runtime.context.names.find(message))
     if names_pet_food(message) and not runtime.context.names.find(message):
         return "pet_food"
-    if facts["intent"] == "off_topic" and not names_food and not notes.waiting:
+    if (facts["intent"] == "off_topic" and not names_food and not notes.waiting
+            and not names_a_meal(message)):
         return "off_topic"
     if notes.species == "other":
         return "other_pet"

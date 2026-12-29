@@ -97,6 +97,9 @@ def judge(typed_name, form, rules):
         matching = rules
     else:
         matching = [rule for rule in rules if rule_applies(rule, form)]
+        # Ripe fruit is ordinary raw fruit, unless ripeness matters, as it does for tomato.
+        if form == "ripe" and not matching and all(rule.form != "unripe" for rule in rules):
+            matching = [rule for rule in rules if rule.form == "raw"]
 
     if not matching:
         return IngredientResult(

@@ -37,7 +37,7 @@ ALWAYS_SUSPECT = ("onion", "garlic", "chilli", "salt")  # asked about any dish t
 HEADLINES = {
     "safe": "SAFE as a small treat",
     "limited": "LIMITED: a small amount only",
-    "unknown": "UNKNOWN: I can't say this is safe",
+    "unknown": "UNKNOWN: I don't have enough information on this yet",
     "avoid": "AVOID: please don't feed this",
 }
 
@@ -363,7 +363,7 @@ def explain_step(state: State, runtime: Runtime[Context]):
         for p in runtime.context.search(runtime.context.conn, question, pet)
     ))
     if not passages:
-        return {"reply": "I don't have a vet note that answers that. Please ask your vet."}
+        return {"reply": "I don't have information on that yet. Please ask your vet."}
     return {"reply": "\n".join(f"- {p.text}\n  Source: {p.publisher}, {p.url}" for p in passages)}
 
 
@@ -388,10 +388,7 @@ def answer_step(state: State, runtime: Runtime[Context]):
 
     answers = [answer_for(pet, notes, runtime.context) for pet in notes.pets]
     return {
-        "reply": "\n".join([
-            "\n\n".join(text for _, text in answers),
-            "This is based only on the ingredients you told me about.",
-        ]),
+        "reply": "\n\n".join(text for _, text in answers),
         "notes": notes.model_dump(),
         "verdict": strictest(verdict for verdict, _ in answers),
     }
@@ -479,10 +476,11 @@ def reasons(result, only=None):
 
 # --- The graph ---
 
-def build_graph():
+def build_graph(update=update_step, route=route):
+    """The evaluation swaps in its own update and route, to see what the guards change."""
     graph = StateGraph(State, context_schema=Context)
     graph.add_node("understand", understand_step)
-    graph.add_node("update", update_step)
+    graph.add_node("update", update)
     endings = {
         "emergency": emergency_step, "off_topic": off_topic_step, "other_pet": other_pet_step,
         "pet_food": pet_food_step,
@@ -494,14 +492,14 @@ def build_graph():
     graph.add_edge(START, "understand")
     graph.add_edge("understand", "update")
     graph.add_conditional_edges("update", route, list(endings))
-    # Memory lives in RAM only, so every chat is forgotten when the app stops.
+    # Working memory lives in RAM only. The web app also saves each turn (chat_log.py).
     return graph.compile(checkpointer=InMemorySaver())
 
 
 class PawCheck:
     """The whole app behind one method: ask()."""
 
-    def __init__(self, connect, understand=understand, search=None):
+    def __init__(self, connect, understand=understand, search=None, graph=None):
         self.connect = connect
         self.understand = understand
         if search is None:
@@ -509,7 +507,7 @@ class PawCheck:
         self.search = search
         with connect() as conn:
             self.names = FoodNames(conn)
-        self.graph = build_graph()
+        self.graph = graph or build_graph()
 
     def ask(self, message, chat_id):
         """Answer one message. The same chat_id continues the same chat."""

@@ -236,7 +236,7 @@ def understand_with_keywords(message, names, asked=None):
     )
 
 
-def ask_groq(message, summary, history):
+def ask_groq(message, summary, history, models=MODELS):
     """Return Facts from the first model that answers, or None if none do."""
     if not os.environ.get("GROQ_API_KEY"):
         return None
@@ -246,7 +246,7 @@ def ask_groq(message, summary, history):
         *history,
         {"role": "user", "content": message},
     ]
-    for model in MODELS:
+    for model in models:
         try:
             response = client.chat.completions.create(
                 model=model,

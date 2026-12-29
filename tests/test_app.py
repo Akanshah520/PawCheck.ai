@@ -6,6 +6,7 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
+import pawcheck.chat_log
 import pawcheck.orchestrator
 
 APP = str(Path(__file__).resolve().parent.parent / "streamlit_app.py")
@@ -30,7 +31,15 @@ class FakePawCheck:
 
 
 @pytest.fixture
-def page(monkeypatch):
+def saved(monkeypatch):
+    """Catch what would be saved, so tests never write to the real chat log."""
+    turns = []
+    monkeypatch.setattr(pawcheck.chat_log, "save_turn", lambda *turn: turns.append(turn))
+    return turns
+
+
+@pytest.fixture
+def page(monkeypatch, saved):
     monkeypatch.setattr(pawcheck.orchestrator, "PawCheck", FakePawCheck)
     st.cache_resource.clear()
     yield AppTest.from_file(APP, default_timeout=30).run()
@@ -68,6 +77,17 @@ def test_links_are_short(page, monkeypatch):
 def test_an_example_button_asks_the_question(page):
     page.main.button[0].click().run()
     assert "biryani" in page.session_state.turns[0]["message"]
+
+
+def test_every_turn_is_saved_under_its_chat(page, saved):
+    page.chat_input[0].set_value("can my cat have onion").run()
+    page.chat_input[0].set_value("and garlic?").run()
+    assert [turn[2] for turn in saved] == ["can my cat have onion", "and garlic?"]
+    assert {turn[1] for turn in saved} == {page.session_state.chat_id}
+
+
+def test_visitors_are_told_that_chats_are_saved(page):
+    assert any("Chats are saved" in caption.value for caption in page.main.caption)
 
 
 def test_new_chat_clears_everything(page):

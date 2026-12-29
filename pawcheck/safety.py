@@ -78,10 +78,13 @@ def rule_applies(rule, form):
     return False
 
 
+NO_INFORMATION = "I don't have information on this food yet."
+
+
 def judge(typed_name, form, rules):
     """Pick the verdict for one ingredient from its database rows."""
     if not rules:
-        return IngredientResult(typed_name, form, "unknown", "This food is not in our database.")
+        return IngredientResult(typed_name, form, "unknown", NO_INFORMATION)
 
     if form is None:
         # "any" rows need no form. Otherwise raw and cooked may differ, so ask.
@@ -89,7 +92,7 @@ def judge(typed_name, form, rules):
             known = ", ".join(sorted({rule.form for rule in rules if rule.form != "any"}))
             return IngredientResult(
                 typed_name, form, "unknown", "The answer depends on how it was prepared.",
-                question=f"How was the {typed_name} prepared? We have answers for: {known}.",
+                question=f"How was the {typed_name} prepared? For example: {known}.",
             )
         matching = rules
     else:
@@ -97,10 +100,12 @@ def judge(typed_name, form, rules):
 
     if not matching:
         return IngredientResult(
-            typed_name, form, "unknown", f"No sourced answer for this food when it is {form}."
+            typed_name, form, "unknown", f"I don't have information on this food when it is {form}."
         )
     worst = max(matching, key=lambda rule: STRICTNESS.index(rule.verdict))
-    return IngredientResult(typed_name, form, worst.verdict, worst.reason, rule=worst)
+    no_source = worst.verdict == "unknown" and not worst.source_url
+    reason = NO_INFORMATION if no_source else worst.reason
+    return IngredientResult(typed_name, form, worst.verdict, reason, rule=worst)
 
 
 def check_dish(conn, species, ingredients):

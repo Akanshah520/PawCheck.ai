@@ -8,6 +8,7 @@ import psycopg
 import streamlit as st
 from dotenv import load_dotenv
 
+from pawcheck.chat_log import save_turn
 from pawcheck.orchestrator import HEADLINES, PawCheck
 from pawcheck.understand import MAX_MESSAGE_LENGTH
 
@@ -23,10 +24,14 @@ EXAMPLES = [
 BOXES = {"safe": st.success, "limited": st.warning, "unknown": st.info, "avoid": st.error}
 
 
+def connect():
+    return psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=15)
+
+
 @st.cache_resource(show_spinner="Waking up Paw or Nah. The first visit can take a minute...")
 def load_app():
     """Build the app once and share it. Each visitor still has a separate chat."""
-    return PawCheck(lambda: psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=15))
+    return PawCheck(connect)
 
 
 def start_chat():
@@ -78,6 +83,7 @@ def show_details(turn):
 def answer(message):
     """Return what to show for one message."""
     state = load_app().ask(message, st.session_state.chat_id)
+    save_turn(connect, st.session_state.chat_id, message, state)
     keys = ("reply", "used_ai", "notes", "corrections")
     return {"message": message, **{key: state[key] for key in keys}}
 
@@ -95,14 +101,14 @@ with st.sidebar:
         "3. Fixed rules decide, using sourced food data\n\n"
         "No trusted source means the answer is **unknown**, never **safe**."
     )
-    st.caption("Your chat is not saved to our database. Your messages are sent to Groq, which "
-               "runs the AI, so please don't include personal details.")
+    st.caption("Your messages are sent to Groq, which runs the AI.")
     st.markdown("[Code on GitHub](https://github.com/Akanshah520/paw-or-nah)")
 
 st.title("🐾 Paw or Nah")
 st.markdown("Can my cat or dog eat this? Ask about any food or dish, in English or Hinglish.")
 st.caption("This is general information, not veterinary advice. If your pet is unwell or has eaten "
            "something risky, call a vet now.")
+st.caption("Chats are saved to help improve Paw or Nah. Please don't include personal details.")
 
 for turn in st.session_state.turns:
     st.chat_message("user").markdown(as_markdown(turn["message"]))

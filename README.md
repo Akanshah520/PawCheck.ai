@@ -24,6 +24,7 @@ your message
 |---|---|
 | `pawcheck/understand.py` | The LLM form, with keyword matching as a backup |
 | `pawcheck/orchestrator.py` | The LangGraph flow, chat memory and guards |
+| `pawcheck/chat_log.py` | Saves each question and answer, with emails and phone numbers removed |
 | `pawcheck/safety.py` | The rules. The strictest ingredient decides the dish |
 | `pawcheck/knowledge.py` | Semantic search over sourced notes, used only to explain |
 | `streamlit_app.py` | The web page |
@@ -38,7 +39,7 @@ your message
 |---|---|
 | Right passage ranked first, on held-out questions | 19 of 20 |
 | Off-topic questions refused by the search | 4 of 4 |
-| Automated tests | 172 passing |
+| Automated tests | 190 passing |
 
 These are small checks. An evaluation of whole chats, with the guards off and on, comes next.
 

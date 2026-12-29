@@ -81,7 +81,8 @@ UNSURE = re.compile(r"\b(not sure|unsure|don'?t know|do not know|dunno|no idea|n
 RULES_OUT_NEXT = re.compile(
     r"\b(?:no(?! more| doubt| idea| problem)|without|bina|zero|"
     r"(?:is|are|was|does|did|do|has)(?:n't| not)(?! only| just))\b")
-RULES_OUT_PREVIOUS = re.compile(r"\bnahi(?:n)?\b")  # "pyaz nahi hai"
+# "pyaz nahi hai". Not "chocolate nahi kha sakta", which asks about chocolate.
+RULES_OUT_PREVIOUS = re.compile(r"\bnahin?\b(?!\s+(?:kha|khila|de)\w*)")
 EATEN = re.compile(
     r"\b(ate|eaten|swallowed|gulped|licked|chewed|kha (?:liya|li|gaya|gayi)|khaya|got into|stole)\b"
     rf"|\b(?:{DOG}|{CAT}|he|she)\s+(?:just |also |accidentally )?had\b")  # not "it had", a dish can
@@ -96,6 +97,8 @@ AMOUNT = re.compile(
     r"dogs?|cats?|of)[a-z]")
 PET_FOOD = re.compile(
     r"\b(?:(?:dog|cat|pet) ?(?:food|biscuits?)|kibble|pedigree|whiskas|drools|royal canin|purina)\b")
+MEAL = re.compile(
+    r"\b(?:left ?overs?|scraps?|plate|breakfast|lunch|dinner|meals?|khaa?na|bacha hua|jh?oo?tha)\b")
 ASKS_WHY = re.compile(r"\b(why|symptoms?|signs?|kyu|kyun|kyon)\b")
 FORM_WORDS = {
     "raw": "raw", "kaccha": "raw", "cooked": "cooked", "boiled": "cooked", "steamed": "cooked",
@@ -133,6 +136,12 @@ def names_both_pets(text):
 def asks_amount(text):
     """True for "how many eggs" and "10 eggs", but not for "my 4 kg cat"."""
     return bool(AMOUNT.search(text.lower()))
+
+
+def names_a_meal(text):
+    """True for "my dog licked my plate" or "leftovers for my cat": food, but not which food."""
+    text = text.lower()
+    return bool(MEAL.search(text) and (species_in(text) or re.search(r"\bpets?\b", text)))
 
 
 def names_pet_food(text):

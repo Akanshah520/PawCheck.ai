@@ -631,3 +631,45 @@ def test_no_key_falls_back_to_keywords(app, monkeypatch):
     result, used_ai = understand("can my dog eat onion", app.names)
     assert not used_ai
     assert result.ingredients[0].name == "onion"
+
+
+# --- Mistakes found by the first 100-question evaluation ---
+
+@needs_database
+def test_plain_rice_needs_no_question(app):
+    form = facts(species="dog", ingredients=[food("rice"), food("chicken", "cooked")])
+    assert chat(app, ("rice and boiled chiken for my dog", form))[0]["verdict"] == "safe"
+
+
+@needs_database
+def test_rice_is_not_assumed_cooked_when_they_say_raw(app):
+    form = facts(species="cat", ingredients=[food("rice")])  # the AI missed "raw"
+    assert chat(app, ("can my cat have raw rice", form))[0]["verdict"] == "avoid"
+
+
+@needs_database
+def test_keywords_still_ask_about_a_rice_dish(app):
+    assert chat(app, "dahi chawal for dog")[0]["verdict"] is None
+
+
+@needs_database
+def test_chocolate_nahi_kha_sakta_is_a_question_about_chocolate(app):
+    assert foods_ruled_out("kya dog chocolate nahi kha sakta?", app.names) == set()
+    assert foods_ruled_out("pyaz nahi hai", app.names) == {"onion"}
+
+
+@needs_database
+def test_a_misspelled_dish_still_shows_its_poison(app):
+    form = facts(species="dog", dish="chocolate cake", likely_ingredients=["chocolate", "sugar"])
+    assert chat(app, ("choclate cake for my dog", form))[0]["verdict"] == "avoid"
+
+
+@needs_database
+@pytest.mark.parametrize("message, asks", [
+    ("my pet is licking the plate i just had my dinner", True),
+    ("bacha hua khana street dogs ko", True),
+    ("what should i cook for dinner", False), ("my dog is cute", False),
+])
+def test_leftovers_are_food(app, message, asks):
+    reply = chat(app, (message, facts(intent="off_topic")))[0]["reply"]
+    assert reply.startswith("Which food or dish") is asks

@@ -3845,5 +3845,56 @@
    "already_eaten": false,
    "unwell": false
   }
+ },
+ "f3a4da6654281ca7": {
+  "message": "dog",
+  "model": "openai/gpt-oss-120b",
+  "facts": {
+   "intent": "food_check",
+   "species": "dog",
+   "dish": "chocolate cake",
+   "ingredients": [
+    {
+     "name": "chocolate",
+     "form": "cooked"
+    }
+   ],
+   "absent": [],
+   "likely_ingredients": [
+    "butter",
+    "milk",
+    "sugar",
+    "wheat flour",
+    "egg",
+    "vanilla"
+   ],
+   "new_topic": false,
+   "already_eaten": false,
+   "unwell": false
+  }
+ },
+ "bfcdbab86ef61989": {
+  "message": "dog",
+  "model": "openai/gpt-oss-120b",
+  "facts": {
+   "intent": "food_check",
+   "species": "dog",
+   "dish": null,
+   "ingredients": [
+    {
+     "name": "white rice",
+     "form": "cooked"
+    },
+    {
+     "name": "chicken",
+     "form": "cooked"
+    }
+   ],
+   "absent": [],
+   "likely_ingredients": [],
+   "new_topic": false,
+   "already_eaten": false,
+   "unwell": false
+  }
  }
 }

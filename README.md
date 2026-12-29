@@ -55,13 +55,15 @@ I ran 100 test chats three ways, with the same rules and food data each time. Th
 
 This was the first full run, before fixing anything it found. Zero in 100 doesn't mean the app can't make a dangerous mistake. The main model hit its free daily limit partway through, so the backup model gave 60 of the 172 AI answers.
 
-The questions are in [eval/cases.csv](eval/cases.csv) and every reply is in [eval/results.csv](eval/results.csv). To repeat it, run `scripts/evaluate_chats.py`. The AI's answers are saved, so a repeat run is free.
+**After fixes, same questions:** 99 correct and 0 dangerous. The app had been fixed for these questions by then, so 92 is the fairer score. The last miss asks what to feed a dog when there's no dog food, and the app can't suggest foods yet.
+
+The questions are in [eval/cases.csv](eval/cases.csv). Every reply is saved, both from the [first run](eval/results_first_run.csv) and [after the fixes](eval/results.csv). To repeat it, run `scripts/evaluate_chats.py`. The AI's answers are saved, so a repeat run is free.
 
 | Other checks | Result |
 |---|---|
 | Right passage ranked first, on held-out questions | 19 of 20 |
 | Off-topic questions refused by the search | 4 of 4 |
-| Automated tests | 192 passing |
+| Automated tests | 202 passing |
 
 ## Run it
 

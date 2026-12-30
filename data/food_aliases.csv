@@ -57,6 +57,7 @@ whisky,alcohol,en
 xylitol,xylitol,en
 sugar-free sweetener,xylitol,en
 birch sugar,xylitol,en
+wood sugar,xylitol,en
 sugar-free gum,xylitol,en
 macadamia nuts,macadamia-nuts,en
 macadamia,macadamia-nuts,en
@@ -66,6 +67,8 @@ bread dough,raw-yeast-dough,en
 pizza dough,raw-yeast-dough,en
 naan dough,raw-yeast-dough,en
 yeast dough,raw-yeast-dough,en
+raw dough,raw-yeast-dough,en
+uncooked dough,raw-yeast-dough,en
 salt,salt,en
 namak,salt,hi
 sendha namak,salt,hi

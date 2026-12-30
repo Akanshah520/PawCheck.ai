@@ -32,7 +32,14 @@ COOKED_IN_DISHES = {"wheat flour"}  # on its own it could be raw, which is worse
 # The AI sometimes lists the dish itself as an ingredient. These are all made of wheat flour.
 FLOUR_DISHES = {"paratha", "naan", "samosa", "kachori", "puri", "poori"}
 NOT_FOOD = {"water", "ice"}
+# Some brands contain xylitol, which can kill a dog, and a jar without a label can't tell you.
+LABEL_QUESTION = ("Does the peanut butter's label list xylitol, birch sugar or wood sugar? "
+                  "If you can't check the label, just say you're not sure.")
 ALWAYS_SUSPECT = ("onion", "garlic", "chilli", "salt")  # asked about any dish the AI has no ideas for
+# "No label" is not a "no" to the label question.
+NO_LABEL = re.compile(
+    r"\b(?:no|without|bina)\s+(?:a |any |the )?label\b|\blabel (?:nahi|is gone|is missing)\b|"
+    r"\b(?:\w+n'?t|not|cannot)\s+(?:have|see|read|check|find)\b")
 
 HEADLINES = {
     "safe": "SAFE as a small treat",
@@ -178,6 +185,9 @@ def update_step(state: State, runtime: Runtime[Context]):
     if clean_no(message):  # a plain "no" covers the foods we just asked about
         absent |= {names.canonical(n) for n in facts["absent"]} & (set(notes.asked) - set(typed))
 
+    if NO_LABEL.search(message.lower()) and "xylitol" not in typed:
+        absent.discard("xylitol")
+
     if notes.waiting and says_only(message, names):  # "just onion and rice" rules out the rest
         absent |= set(notes.asked) - set(typed)
 
@@ -224,6 +234,8 @@ def update_step(state: State, runtime: Runtime[Context]):
         likely = [ingredient_name(n, dish, names) for n in facts["likely_ingredients"]]
         unknown_food = dish != (facts["dish"] or "").lower().strip()
         notes.suspects = list(dict.fromkeys(likely or ([] if unknown_food else ALWAYS_SUSPECT)))
+    if "peanut butter" in notes.ingredients and notes.species != "cat":  # always a no for cats
+        notes.suspects = list(dict.fromkeys([*notes.suspects, "xylitol"]))
     done = set(notes.ingredients) | set(notes.ruled_out) | NOT_FOOD
     notes.suspects = [food for food in notes.suspects if food not in done]
     return {
@@ -277,6 +289,10 @@ def worrying(conn, notes):
     return list(dict.fromkeys(found))
 
 
+def needs_label(notes, suspects):
+    return "peanut butter" in notes.ingredients and "xylitol" in suspects
+
+
 def open_questions(conn, notes):
     """Return (questions, foods asked about)."""
     if not notes.ingredients and not notes.dish:
@@ -288,8 +304,13 @@ def open_questions(conn, notes):
         return questions, []  # already a clear no, so more questions would waste time
     questions += dict.fromkeys(i.question for r in results for i in r.ingredients if i.question)
     suspects = worrying(conn, notes)
-    if suspects:
-        foods = ", ".join(suspects)
+    others = suspects
+    if needs_label(notes, suspects):
+        others = [food for food in suspects if food != "xylitol"]
+        if "xylitol" not in notes.asked:  # they can't check the label twice
+            questions.append(LABEL_QUESTION)
+    if others:
+        foods = ", ".join(others)
         if notes.rounds == 0:
             questions.append(f"Does the {notes.dish} have any of these: {foods}?")
         else:
@@ -412,6 +433,8 @@ def answer_for(pet, notes, context):
     result = check_dish(context.conn, pet, list(notes.ingredients.items()))
     unsure = worrying(context.conn, notes)
     verdict = strictest([result.verdict, "unknown"]) if unsure else result.verdict
+    if needs_label(notes, unsure):
+        verdict = "avoid"  # peanut butter with no label to check isn't worth the risk
 
     what = notes.dish or ", ".join(notes.ingredients)
     # Guard: "safe" never means "any amount". Without a sourced limit, we can't approve one.

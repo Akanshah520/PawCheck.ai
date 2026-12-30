@@ -115,7 +115,7 @@ FILLER = set(
  swallowed licked contains contain also there think umm um like nothing nope yeah yep haan both
  all them nahi nahin bina sure know don t s re m n ingredients ingredient made make inside
  ya aur h hain kare ab why say wants want
- pet pets my often frequently maximum max adult daily every day winter winters summer leftover leftovers""".split())
+ pet pets my often frequently maximum max adult daily every day winter winters summer leftover leftovers label jar packet""".split())
 
 
 def species_in(text):

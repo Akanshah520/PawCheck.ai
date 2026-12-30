@@ -63,7 +63,7 @@ The questions are in [eval/cases.csv](eval/cases.csv). Every reply is saved, bot
 |---|---|
 | Right passage ranked first, on held-out questions | 19 of 20 |
 | Off-topic questions refused by the search | 4 of 4 |
-| Automated tests | 214 passing |
+| Automated tests | 219 passing |
 
 ## Run it
 

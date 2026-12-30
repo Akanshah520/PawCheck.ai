@@ -707,5 +707,27 @@ def test_raw_potato_is_not_called_a_poison(app):
 
 
 @needs_database
-def test_raw_dough_is_an_emergency_for_a_cat(app):
-    assert chat(app, "my cat ate raw dough")[0]["reply"].startswith("CALL A VET NOW")
+@pytest.mark.parametrize("ai_foods", [
+    [], [food("dough", "raw")], [food("raw dough")], [food("dough", "cooked")],
+])
+def test_raw_dough_is_an_emergency_whatever_the_ai_says(app, ai_foods):
+    form = facts(species="cat", ingredients=ai_foods, already_eaten=True)
+    assert chat(app, ("my cat ate raw dough", form))[0]["reply"].startswith("CALL A VET NOW")
+
+
+@needs_database
+@pytest.mark.parametrize("ai_misses", ["the form", "the food"])
+def test_a_food_that_is_only_poisonous_raw_or_unripe_is_an_emergency(app, ai_misses):
+    with psycopg.connect(URL) as conn:
+        poisons = conn.execute(
+            "SELECT lower(f.name), s.species, s.form FROM food_safety s JOIN foods f USING (food_key)"
+            " WHERE s.verdict = 'avoid' AND s.hazard_type = 'poison' AND s.form <> 'any'"
+        ).fetchall()
+    missed = []
+    for name, species, form in poisons:
+        message = f"my {species} ate {name if form in name else f'{form} {name}'}"
+        foods = [food(name)] if ai_misses == "the form" else []
+        state, = chat(app, (message, facts(species=species, ingredients=foods)))
+        if not state["reply"].startswith("CALL A VET NOW"):
+            missed.append(message)
+    assert poisons and not missed

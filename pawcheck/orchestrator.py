@@ -25,6 +25,7 @@ MAX_ROUNDS = 2          # follow-up rounds before we settle for "unknown"
 HISTORY_MESSAGES = 4    # recent messages the AI sees, so it understands "yes"
 ADDS_MORE = re.compile(r"\b(actually|added|forgot|it (?:also )?(?:has|had|contains))\b")
 USUAL_FORMS = {food: "cooked" for food in ("bread", "roti", "pancakes", "popcorn")}
+USUAL_FORMS["raw yeast dough"] = "raw"
 NEW_QUESTION = re.compile(
     r"^(?:and |so |ok |but )*(?:is|are|can|could|should|what about|how about|kya)\b")
 SAME_DISH = re.compile(r"\b(?:it|this|that|these|those|with|in|isme|usme)\b")
@@ -204,6 +205,9 @@ def update_step(state: State, runtime: Runtime[Context]):
         for food in typed:
             if food in {*USUAL_FORMS, "white rice"} and food in notes.ingredients:
                 notes.ingredients[food] = notes.ingredients[food] or "raw"
+    # Guard: with one food in the message, "raw" or "unripe" must be about that food.
+    if len(typed) == 1 and typed[0] in notes.ingredients and form_in(message) in ("raw", "unripe"):
+        notes.ingredients[typed[0]] = form_in(message)
     # "choclate cake": the AI fixes the spelling, so its dish name shows the chocolate.
     for food in names.find(dish or ""):
         if food not in absent and food not in FLOUR_DISHES:

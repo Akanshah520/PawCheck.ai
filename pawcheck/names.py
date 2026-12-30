@@ -9,6 +9,9 @@ class FoodNames:
         self.foods = dict(conn.execute(
             "SELECT a.alias, lower(f.name) FROM food_aliases a JOIN foods f USING (food_key)"
         ).fetchall())
+        # "sugar-free gum" is often typed without the hyphen.
+        for name in [n for n in self.foods if "-" in n]:
+            self.foods.setdefault(name.replace("-", " "), self.foods[name])
         # Longest first, so "sweet potato" is found before "potato".
         names = "|".join(re.escape(n) for n in sorted(self.foods, key=len, reverse=True))
         self.pattern = re.compile(rf"\b({names})\b")

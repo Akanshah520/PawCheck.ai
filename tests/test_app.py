@@ -104,3 +104,10 @@ def test_a_database_error_never_shows_secrets(page, monkeypatch):
     assert not page.exception
     assert "try again" in page.error[0].value
     assert "hunter2" not in str([e.value for e in page.error])
+
+
+def test_an_emergency_shows_a_short_source_link(page, monkeypatch):
+    monkeypatch.setattr(FakePawCheck, "reply", "CALL A VET NOW. Do not wait.\nWhy it can't wait: "
+                                               "x. (Cornell Riney Canine Health Center, https://a.org/z)")
+    page.chat_input[0].set_value("my dog ate raisins").run()
+    assert "[Cornell Riney Canine Health Center](https://a.org/z)" in page.error[0].value

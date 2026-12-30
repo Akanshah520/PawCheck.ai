@@ -20,6 +20,7 @@ from pawcheck.understand import (
     MAX_MESSAGE_LENGTH, asks_amount, clean_no, foods_ruled_out, form_in, names_a_meal,
     names_both_pets, names_pet_food, plain_yes, says_eaten, says_only, says_unwell, species_in, understand,
 )
+from pawcheck.urgency import why_call_now
 
 MAX_ROUNDS = 2          # follow-up rounds before we settle for "unknown"
 HISTORY_MESSAGES = 4    # recent messages the AI sees, so it understands "yes"
@@ -366,6 +367,7 @@ def emergency_step(state: State, runtime: Runtime[Context]):
                  "Call your vet if your pet seems unwell."]
     if unwell or verdict in ("avoid", "unknown"):
         lines += [
+            why_call_now(results, unwell),
             "Tell them what was eaten, how much and when. Keep any packaging.",
             "Don't make your pet vomit unless the vet tells you to.",
         ]

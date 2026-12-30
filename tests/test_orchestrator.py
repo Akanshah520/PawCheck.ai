@@ -731,3 +731,30 @@ def test_a_food_that_is_only_poisonous_raw_or_unripe_is_an_emergency(app, ai_mis
         if not state["reply"].startswith("CALL A VET NOW"):
             missed.append(message)
     assert poisons and not missed
+
+
+# --- Why calling a vet can't wait ---
+
+@needs_database
+@pytest.mark.parametrize("message, reason, source", [
+    ("my dog ate raisins", "Once the kidneys are damaged", "vet.cornell.edu"),
+    ("my dog ate sugar free gum", "within 30 minutes", "merckvetmanual.com"),
+    ("my cat ate onion", "a few days", "merckvetmanual.com"),
+    ("my cat ate raisins", "hours or even days", "vetmed.illinois.edu"),  # the page is about dogs
+    ("my dog has seizures", "need a vet immediately", "avma.org"),
+])
+def test_an_emergency_says_why_with_a_source(app, message, reason, source):
+    first, why = chat(app, message)[0]["reply"].split("\n")[:2]
+    assert first.startswith("CALL A VET NOW")  # the instruction always comes first
+    assert why.startswith("Why it can't wait") and reason in why and source in why
+
+
+def test_every_urgent_reason_has_a_source():
+    from pawcheck.urgency import REASONS
+    assert all(row["url"].startswith("https://") and row["publisher"] for row in REASONS.values())
+
+
+@needs_database
+def test_urgent_reasons_use_names_from_our_database(app):
+    from pawcheck.urgency import REASONS
+    assert {food for food, _ in REASONS} - {"any", "unwell"} <= set(app.names.foods.values())

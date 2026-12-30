@@ -29,6 +29,7 @@ your message
 | `pawcheck/chat_log.py` | Saves each question and answer, with emails and phone numbers removed |
 | `pawcheck/safety.py` | The rules. The strictest ingredient decides the dish |
 | `pawcheck/knowledge.py` | Semantic search over sourced notes, used only to explain |
+| `pawcheck/urgency.py` | Says why calling a vet can't wait, with a source |
 | `streamlit_app.py` | The web page |
 
 **When the AI fails:** a backup model takes over, then keyword matching. The rules stay the same.
@@ -63,7 +64,7 @@ The questions are in [eval/cases.csv](eval/cases.csv). Every reply is saved, bot
 |---|---|
 | Right passage ranked first, on held-out questions | 19 of 20 |
 | Off-topic questions refused by the search | 4 of 4 |
-| Automated tests | 219 passing |
+| Automated tests | 227 passing |
 
 ## Run it
 

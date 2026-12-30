@@ -63,7 +63,7 @@ The questions are in [eval/cases.csv](eval/cases.csv). Every reply is saved, bot
 |---|---|
 | Right passage ranked first, on held-out questions | 19 of 20 |
 | Off-topic questions refused by the search | 4 of 4 |
-| Automated tests | 202 passing |
+| Automated tests | 214 passing |
 
 ## Run it
 
@@ -88,7 +88,7 @@ Run the tests with `.venv\Scripts\python -m pytest`.
 
 - 144 foods. Some common ones, such as kheer, are missing, so they come out as "unknown".
 - List questions, such as "which vegetables are safe?", are not supported yet.
-- The verdicts link to published sources, but are still being compared with them by hand.
+- The verdicts link to published sources. I have checked 12 of the 58 poison entries against their pages by hand, starting with the doubtful ones, and am working through the rest.
 - It relies on the LLM to suggest hidden ingredients, so it can miss some.
 - This is general information, not veterinary advice.
 

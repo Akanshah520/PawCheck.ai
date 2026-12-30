@@ -229,8 +229,10 @@ def test_how_many_is_remembered_while_we_ask(app):
 
 @needs_database
 def test_a_sourced_amount_is_given(app):
-    state, = chat(app, ("how much peanut butter can my dog have",
-                        facts(species="dog", ingredients=[food("peanut butter")])))
+    asked, state = chat(app, ("how much peanut butter can my dog have",
+                              facts(species="dog", ingredients=[food("peanut butter")])),
+                        ("no xylitol on the label", facts(absent=["xylitol"])))
+    assert "label" in asked["reply"]
     assert state["verdict"] == "limited"
     assert "1 teaspoon" in state["reply"]
 
@@ -354,8 +356,8 @@ def test_a_new_dish_hides_the_old_chat_from_the_ai(app):
 
 @needs_database
 def test_serving_advice_is_shown(app):
-    state, = chat(app, "Can my dog have peanut butter?")
-    assert "CHECK THE LABEL" in state["reply"]
+    state = chat(app, "Can my dog have peanut butter?", "no")[-1]
+    assert "How to serve: Check the label" in state["reply"]
 
 
 @needs_database
@@ -673,3 +675,37 @@ def test_a_misspelled_dish_still_shows_its_poison(app):
 def test_leftovers_are_food(app, message, asks):
     reply = chat(app, (message, facts(intent="off_topic")))[0]["reply"]
     assert reply.startswith("Which food or dish") is asks
+
+
+# --- Decisions from checking the poison rows by hand ---
+
+@needs_database
+@pytest.mark.parametrize("answer, ai_absent, verdict", [
+    ("no", ["xylitol"], "limited"), ("no, it's not on the label", ["xylitol"], "limited"),
+    ("there is no label", ["xylitol"], "avoid"), ("i can't check it", ["xylitol"], "avoid"),
+    ("not sure", [], "avoid"), ("its in a different jar", [], "avoid"),
+    ("yes", [], "avoid"), ("it has birch sugar", [], "avoid"), ("it just says sugar", [], "avoid"),
+])
+def test_peanut_butter_needs_a_label(app, answer, ai_absent, verdict):
+    asked, answered = chat(
+        app, ("can my dog have peanut butter",
+              facts(species="dog", ingredients=[food("peanut butter")])),
+        (answer, facts(absent=ai_absent)))
+    assert "label" in asked["reply"] and asked["verdict"] is None
+    assert answered["verdict"] == verdict
+
+
+@needs_database
+def test_cats_get_a_straight_no_to_peanut_butter(app):
+    assert chat(app, "can my cat have peanut butter")[0]["verdict"] == "avoid"
+
+
+@needs_database
+def test_raw_potato_is_not_called_a_poison(app):
+    reply = chat(app, "can my dog have raw potato")[0]["reply"]
+    assert reply.startswith("AVOID") and "call a vet now" not in reply
+
+
+@needs_database
+def test_raw_dough_is_an_emergency_for_a_cat(app):
+    assert chat(app, "my cat ate raw dough")[0]["reply"].startswith("CALL A VET NOW")

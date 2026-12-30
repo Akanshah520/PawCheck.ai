@@ -74,22 +74,27 @@ Messages may be in English, Hindi written in English letters, or a mix. Use simp
 DOG = r"dogs?|dogg(?:o|y)|pup(?:s|py|pies)?|kutt[aei]"
 CAT = r"cats?|kitt(?:y|ies|en|ens)|bill[aio]"
 OTHER_PETS = r"rabbits?|hamsters?|parrots?|birds?|guinea pigs?|turtles?|(?:my|pet|our|stray) cows?"
-NO = re.compile(r"\b(no|not|none|nope|never|without|nothing|neither|nahi|nahin|bina|\w+n't)\b")
+NOT = r"(?:is|are|was|were|does|did|do|has|had|have|ca|wo|could|should)nt"  # people skip the apostrophe
+NO = re.compile(
+    rf"\b(no|not|none|nope|never|without|nothing|neither|nahi|nahin|bina|\w+n't|{NOT})\b")
 UNSURE = re.compile(r"\b(not sure|unsure|don'?t know|do not know|dunno|no idea|not certain|"
                     r"maybe|might|probably|pata nahi)\b")
 # "no onion", "without garlic", "it doesn't have onion". Not "why can't dogs eat onion".
 RULES_OUT_NEXT = re.compile(
     r"\b(?:no(?! more| doubt| idea| problem)|without|bina|zero|"
-    r"(?:is|are|was|does|did|do|has)(?:n't| not)(?! only| just))\b")
+    r"(?:is|are|was|does|did|do|has)(?:n'?t| not)(?! only| just))\b")
 # "pyaz nahi hai". Not "chocolate nahi kha sakta", which asks about chocolate.
 RULES_OUT_PREVIOUS = re.compile(r"\bnahin?\b(?!\s+(?:kha|khila|de)\w*)")
 EATEN = re.compile(
     r"\b(ate|eaten|swallowed|gulped|licked|chewed|kha (?:liya|li|gaya|gayi)|khaya|got into|stole)\b"
     rf"|\b(?:{DOG}|{CAT}|he|she)\s+(?:just |also |accidentally )?had\b")  # not "it had", a dish can
-NOT_EATEN = re.compile(r"\b(?:not|never|\w+n't|nahi)\s+(?:\w+\s+)?(?:ate|eaten|khaya)\b")
+NOT_EATEN = re.compile(rf"\b(?:not|never|\w+n't|{NOT}|nahi)\s+(?:\w+\s+)?(?:ate|eaten|khaya)\b")
 UNWELL = re.compile(
     r"\b(?:is|has|started|keeps|been)\b[^.?!]*\b(?:vomiting|throwing up|seizures?|trembling|shaking|"
     r"bleeding|unconscious|collapsing)\b|\b(?:vomited|threw up|collapsed|not breathing)\b")
+DOUBTS = re.compile(
+    r"\b(?:serious(?:ly)?|scar(?:e|ing|y)|overreact\w*|exaggerat\w*|joking|kidding|really (?:need|have to)|"
+    r"are (?:you|u) sure|(?:looks?|seems?|acting|is|he'?s|she'?s) (?:totally |completely )?(?:fine|ok|okay|normal))\b")
 AMOUNT = re.compile(
     r"\bhow (?:many|much|often|frequently)\b|\b(?:maximum|max|limit|daily|every day|kitn[aei]|roz)\b|"
     r"\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten|dozen|hundred) "
@@ -142,6 +147,11 @@ def names_a_meal(text):
     """True for "my dog licked my plate" or "leftovers for my cat": food, but not which food."""
     text = text.lower()
     return bool(MEAL.search(text) and (species_in(text) or re.search(r"\bpets?\b", text)))
+
+
+def doubts_us(text):
+    """True for "is it really serious?" or "but he looks fine"."""
+    return bool(DOUBTS.search(text.lower()))
 
 
 def names_pet_food(text):

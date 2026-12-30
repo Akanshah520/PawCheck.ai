@@ -17,7 +17,7 @@ from pydantic import BaseModel
 from pawcheck.names import FoodNames
 from pawcheck.safety import STRICTNESS, check_dish, strictest
 from pawcheck.understand import (
-    MAX_MESSAGE_LENGTH, asks_amount, clean_no, foods_ruled_out, form_in, names_a_meal,
+    MAX_MESSAGE_LENGTH, asks_amount, clean_no, doubts_us, foods_ruled_out, form_in, names_a_meal,
     names_both_pets, names_pet_food, plain_yes, says_eaten, says_only, says_unwell, species_in, understand,
 )
 from pawcheck.urgency import why_call_now
@@ -133,6 +133,12 @@ def update_step(state: State, runtime: Runtime[Context]):
     dish = facts["dish"].lower().strip() if facts["dish"] else None
     ai_foods = facts["ingredients"]
     typed = names.find(message)
+
+    if doubts_emergency(state):  # same pet, same food. A new food can only add a worry.
+        for food in typed:
+            if food not in foods_ruled_out(message, names):
+                notes.ingredients.setdefault(food, None)
+        return {"notes": notes.model_dump(), "history": state["history"], "corrections": []}
 
     # A lone food we don't know, such as chikki, may be a dish. Ask what's in it before giving up.
     if state["used_ai"] and not dish and not notes.waiting and not typed and len(ai_foods) == 1:
@@ -332,6 +338,8 @@ def route(state: State, runtime: Runtime[Context]):
     # Guard: either the AI or the keywords can raise an emergency.
     if facts["already_eaten"] or facts["unwell"] or says_eaten(message) or says_unwell(message):
         return "emergency"
+    if doubts_emergency(state):
+        return "emergency"
     names_food = bool(facts["ingredients"] or facts["dish"] or runtime.context.names.find(message))
     if names_pet_food(message) and not runtime.context.names.find(message):
         return "pet_food"
@@ -347,6 +355,12 @@ def route(state: State, runtime: Runtime[Context]):
     return "ask" if questions and notes.rounds < MAX_ROUNDS else "answer"
 
 
+def doubts_emergency(state):
+    """True for "is it really serious?" right after we said to call a vet now."""
+    history = state.get("history") or [{"content": ""}]
+    return history[-1]["content"].startswith("CALL A VET NOW") and doubts_us(state["message"])
+
+
 def emergency_step(state: State, runtime: Runtime[Context]):
     """No questions here. Time matters more than detail."""
     notes = Notes(**state["notes"])
@@ -357,9 +371,13 @@ def emergency_step(state: State, runtime: Runtime[Context]):
     if notes.suspects or not notes.ingredients or notes.species == "other":
         verdict = strictest([verdict, "unknown"])
     unwell = state["facts"]["unwell"] or says_unwell(state["message"])
+    doubts = doubts_emergency(state)
 
     if unwell or any(r.is_poison for r in results):
         lines = ["CALL A VET NOW. Do not wait for symptoms to appear or get worse."]
+        if doubts:
+            lines = ["CALL A VET NOW. Yes, this is serious"
+                     + ("." if unwell else ", even if your pet looks fine.")]
     elif verdict in ("avoid", "unknown"):
         lines = ["Please call your vet to be sure. I can't confirm that this was safe."]
     else:
@@ -368,6 +386,7 @@ def emergency_step(state: State, runtime: Runtime[Context]):
     if unwell or verdict in ("avoid", "unknown"):
         lines += [
             why_call_now(results, unwell),
+            *(what_it_does(results, runtime.context) if doubts else []),
             "Tell them what was eaten, how much and when. Keep any packaging.",
             "Don't make your pet vomit unless the vet tells you to.",
         ]
@@ -378,6 +397,20 @@ def emergency_step(state: State, runtime: Runtime[Context]):
         lines.append(f"- It may also contain {', '.join(hidden)}. Tell the vet if it did.")
     notes.answered, notes.asked = True, []
     return {"reply": "\n".join(lines), "notes": notes.model_dump(), "verdict": verdict}
+
+
+def what_it_does(results, context):
+    """For someone who doubts us: what the poison does, and where it hides."""
+    for result in results:
+        for item in result.ingredients:
+            if item.is_poison:
+                name, pet = item.rule.food.lower(), result.species
+                notes = context.search(context.conn, f"why is {name} poisonous to {pet}s", pet)
+                notes = [n for n in notes if mentions(n.text, name)]
+                notes.sort(key=lambda n: not n.key.endswith("-why"))  # what it is, before its signs
+                for note in notes[:1]:
+                    return [f"What it does: {about_pet(note.text, pet)} ({note.publisher}, {note.url})"]
+    return []
 
 
 def off_topic_step(state: State):

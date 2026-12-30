@@ -758,3 +758,34 @@ def test_every_urgent_reason_has_a_source():
 def test_urgent_reasons_use_names_from_our_database(app):
     from pawcheck.urgency import REASONS
     assert {food for food, _ in REASONS} - {"any", "unwell"} <= set(app.names.foods.values())
+
+
+# --- "Is it really serious?" ---
+
+@needs_database
+@pytest.mark.parametrize("message", [
+    "but it didnt had any sugar in it. is it really serious or are u trying to scare me?",
+    "he looks fine though", "are you sure?",
+])
+@pytest.mark.parametrize("ai_facts", [
+    facts(species="dog", already_eaten=True),
+    facts(species="dog", already_eaten=False),  # the AI may forget the emergency
+    None,                                       # keywords only
+])
+def test_doubts_get_a_real_answer(app, message, ai_facts):
+    follow_up = (message, ai_facts) if ai_facts else message
+    reply = chat(app, "my dog ate sugar free gum", follow_up)[1]["reply"]
+    assert reply.startswith("CALL A VET NOW. Yes, this is serious")
+    assert "- sugar:" not in reply  # they said there was none
+
+
+@needs_database
+def test_the_same_words_elsewhere_are_not_an_emergency(app):
+    states = chat(app, "can my dog have boiled chicken", ("are you sure?", facts(species="dog")))
+    assert "CALL A VET" not in states[1]["reply"]
+
+
+@needs_database
+@pytest.mark.parametrize("text", ["it didnt have onion", "it doesnt have onion"])
+def test_a_missing_apostrophe_is_still_a_no(app, text):
+    assert foods_ruled_out(text, app.names) == {"onion"}
